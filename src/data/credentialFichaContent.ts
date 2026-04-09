@@ -219,7 +219,7 @@ export const CREDENTIAL_FICHA_BY_SLUG: Record<string, CredentialFichaBody> = (
     "deliverables": []
   },
   "frameworks-politicas-de-exclusion-y-producto-sostenible": {
-    "challenge": "Desarrollo de una política de exclusión de inversiones para una entidad financiera alineada a nivel grupo así como el desarrollo de una metodología que permita la evaluación ESG y diseño de producto sostenible para la entidad.",
+    "challenge": "Desarrollo de una política de exclusión de inversiones para una entidad financiera alineada a nivel grupo así como el desarrollo de una metodología que permita la evaluación ESG y diseño de producto sostenible para la entidad, en coherencia con el marco SFDR vigente y con visión a la evolución normativa en consulta.",
     "approach": [
       "Desarrollar una política de exclusión alineada tanto con los requerimientos normativos como las expectativas del grupo y",
       "Identificar la metodología, herramientas y procesos necesarios para la articulación de una estrategia de inversión ESG y",
@@ -273,7 +273,7 @@ export const CREDENTIAL_FICHA_BY_SLUG: Record<string, CredentialFichaBody> = (
     ]
   },
   "marcaje-integracion-de-datos-esg-nmip": {
-    "challenge": "Integrar datos ESG en la bases de datos actual de instrumentos, así como a lo largo de los sistemas impactados para la sistemas de una entidad financiera para dar cumplimiento al Marco de Inversión Sostenible definido y poder marcar los diferentes productos y carteras como inversión sostenible de acuerdo con el Reglamento de Taxonomía, SFDR y MiFID II.",
+    "challenge": "Integrar datos ESG en la bases de datos actual de instrumentos, así como a lo largo de los sistemas impactados de una entidad financiera para dar cumplimiento al Marco de Inversión Sostenible definido y poder marcar los diferentes productos y carteras como inversión sostenible de acuerdo con el Reglamento de Taxonomía, SFDR y MiFID II (marco vigente; datos comparables para futuros repensajes de clasificación de producto).",
     "approach": [
       "Identificación de fuentes de información para evaluación de la disponibilidad de información de proveedores como",
       "Definición de campos mínimos y reglas y lógicas de prelación para las diferentes áreas de negocio en base a las fuentes",
@@ -336,7 +336,7 @@ export const CREDENTIAL_FICHA_BY_SLUG: Record<string, CredentialFichaBody> = (
     ]
   },
   "marcaje-preparacion-de-las-eets": {
-    "challenge": "Actualización las European ESG T emplates (EET) de los fondos de March AM para garantizar el cumplimiento con los requisitos regulatorios de MiFID y las necesidades del negocio. Incluye la evaluación de las plantillas existentes, identificación y resolución de inconsistencias, y análisis de información de proveedores externos.",
+    "challenge": "Actualización de las European ESG Templates (EET) de los fondos de March AM para garantizar el cumplimiento con los requisitos regulatorios de MiFID y SFDR vigentes y las necesidades del negocio. Incluye la evaluación de las plantillas existentes, identificación y resolución de inconsistencias, y análisis de información de proveedores externos.",
     "approach": [
       "Evaluación de las EETs vinculadas a los fondos de March AM, así como los últimos folletos de precontractuales de los",
       "Identificación de gaps para rellenar las EETs acorde a las necesidades de MiFID, Marcos de Inversión y Política de",
@@ -1130,8 +1130,11 @@ export const CREDENTIAL_FICHA_BY_SLUG: Record<string, CredentialFichaBody> = (
     ]
   },
   "climate-risk-management-sistema-integrado-riesgos-climaticos-cris": {
-    "challenge": "Atender las necesidades de las instituciones financieras y los inversores de cuantificar el riesgo climático en sus carteras a medida que se acelera la transición global hacia un modelo de emisiones netas cero. A través del suministro de valoraciones y parámetros de riesgo ajustados al clima será posible analizar el riesgo y las oportunidades climáticas, así como cuantificar el impacto de los cambios en políticas, tecnología y suministro de energía en inversiones.",
-    "approach": [],
+    "challenge": "Featuring con BlackRock: implementación de Aladdin Foresight orientada a la gestión del riesgo climático de transición sobre carteras de inversión y de crédito (valoraciones y parámetros ajustados al clima). Atender las necesidades de las instituciones financieras y los inversores de cuantificar el riesgo climático en sus carteras a medida que se acelera la transición global hacia un modelo de emisiones netas cero. A través del suministro de valoraciones y parámetros de riesgo ajustados al clima será posible analizar el riesgo y las oportunidades climáticas, así como cuantificar el impacto de los cambios en políticas, tecnología y suministro de energía en inversiones.",
+    "approach": [
+      "Integración del stack BlackRock Aladdin Foresight con el modelo de datos del cliente y clases de activo (inversión y crédito) para escenarios de transición.",
+      "Parametría y controles de calidad de datos de entrada a los modelos de riesgo físico y de transición; PMO con riesgos y negocio en primera ejecución."
+    ],
     "deliverables": [
       "Implementación de una herramienta destinada a cuantificar los impactos financieros del riesgo climático en la cartera.",
       "Definición funcional de casos de uso vinculados a la herramienta",

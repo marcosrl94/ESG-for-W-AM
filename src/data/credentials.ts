@@ -113,7 +113,11 @@ export const CREDENTIAL_CATALOG: CredentialEntry[] = [
   { lens: "Frameworks", title: "Marisa (CIB BBVA)", full: "Frameworks - Marisa (CIB BBVA)" },
   { lens: "Climate Risk Management", title: "PACTA", full: "Climate Risk Management - PACTA" },
   { lens: "ESG Data", title: "Inteligencia Artificial Generativa", full: "ESG Data - Inteligencia Artificial Generativa" },
-  { lens: "Climate Risk Management", title: "Sistema Integrado Riesgos Climáticos (CRIS)", full: "Climate Risk Management - Sistema Integrado Riesgos Climáticos (CRIS)" },
+  {
+    lens: "Climate Risk Management",
+    title: "Sistema Integrado Riesgos Climáticos (CRIS)",
+    full: "Climate Risk Management - Sistema Integrado Riesgos Climáticos (CRIS)",
+  },
   { lens: "Portfolio Alignment", title: "What-if Scenario Analysis (PA WIF)", full: "Portfolio Alignment - What-if Scenario Analysis (PA WIF)" },
   { lens: "Climate Risk Integration", title: "TRi HTR & Generic", full: "Climate Risk Integration - TRi HTR & Generic" },
   { lens: "Climate Risk Integration", title: "Analytics | C&E Risks", full: "Climate Risk Integration - Analytics | C&E Risks" },
@@ -145,23 +149,25 @@ export const CREDENTIAL_CATALOG: CredentialEntry[] = [
  */
 export type EntidadFinancieraShowcase = { name: string; logoSrc?: string };
 
+/** Texto de apoyo bajo la banda de presencia en clientes (AM / WM / plataformas / depositaría). */
+export const CLIENT_PRESENCE_TAGLINE =
+  "Trayectoria en entornos de gestoras, distribución, depositaría y plataformas de inversión.";
+
+/**
+ * Banda curada: prioriza AM, distribución y servicios al inversor; sin muro de logos.
+ */
 export const ENTIDADES_FINANCIERAS_SHOWCASE: EntidadFinancieraShowcase[] = [
-  { name: "BBVA", logoSrc: "/logos/fin-bbva.svg" },
-  { name: "Banco Santander", logoSrc: "/logos/fin-santander.svg" },
-  { name: "Banco Pichincha España", logoSrc: "/logos/fin-pichincha.svg" },
-  { name: "Bankinter", logoSrc: "/logos/fin-bankinter.svg" },
-  { name: "Banca March", logoSrc: "/logos/fin-banca-march.svg" },
-  { name: "Unicaja Banco", logoSrc: "/logos/fin-unicaja.svg" },
-  { name: "Kutxabank", logoSrc: "/logos/fin-kutxabank.svg" },
-  { name: "Grandes grupos financieros" },
-  { name: "Asset managers & seguros" },
+  { name: "BBVA · Asset Management & Global Wealth", logoSrc: "/logos/fin-bbva.svg" },
+  { name: "Allfunds", logoSrc: "/logos/fin-allfunds.svg" },
+  { name: "CACEIS Investor Services", logoSrc: "/logos/fin-caceis.svg" },
+  { name: "Santander Asset Management", logoSrc: "/logos/fin-santander.svg" },
+  { name: "Ibercaja", logoSrc: "/logos/fin-ibercaja.svg" },
 ];
 
-/** Clientes y agregados de ámbito corporativo (sin marca nominal en deck → icono de sector). */
+/** Fuera de banca: solo vectores cercanos a gestión de activos / vehículos. */
 export type ClienteCorporativoShowcase = { name: string; logoSrc?: string };
 
 export const CLIENTES_CORPORATIVOS_SHOWCASE: ClienteCorporativoShowcase[] = [
-  { name: "Corporaciones IBEX & mid-cap" },
-  { name: "Private equity & infra" },
-  { name: "Sector industrial & utilities" },
+  { name: "Private equity & infra", logoSrc: "/logos/corp-pe-infra.svg" },
+  { name: "Fondos y gestoras independientes", logoSrc: "/logos/corp-fondos-gestoras.svg" },
 ];

@@ -1,4 +1,5 @@
 import type { CredentialEntry } from "../data/credentials";
+import { AM_CATALOG_BRIEF_BY_FULL } from "./amCatalogBriefs";
 
 /** Corregidos errores del extracto PDF y títulos poco claros; las claves son `full` canónicos del catálogo. */
 const FULL_DISPLAY_TITLE: Record<string, string> = {
@@ -100,28 +101,30 @@ export function formatCredentialListFull(c: CredentialEntry): string {
   return `${c.lens} - ${formatCredentialListTitle(c)}`;
 }
 
-function lensIntro(lens: string): string {
-  const raw = lens.trim();
-  const L = raw.toLowerCase();
-  if (L === "marcaje") return "Marcaje y trazabilidad de operaciones o productos sostenibles";
-  if (L === "frameworks") return "Marco y criterios de financiación sostenible";
-  if (L === "reporting") return "Memoria, taxonomía y reporting regulatorio";
+/** Resumen de una línea para el listado AM: título + gancho por lente (el dominio ya va en badge). */
+function lensAmCatalogHook(lens: string): string {
+  const L = lens.trim().toLowerCase();
+  if (L === "marcaje") return "Producto, clasificación y dato en vehículos de inversión";
+  if (L === "frameworks") return "Marcos de producto sostenible, taxonomía y políticas";
+  if (L === "reporting") return "Reporting, divulgación y taxonomía en entidades financieras";
   if (L === "dnsh") return "Criterios DNSH y marco prudencial";
-  if (L === "net zero") return "Net Zero, huella y descarbonización";
+  if (L === "net zero") return "Huella, escenarios y descarbonización de cartera";
   if (L === "portfolio alignment") return "Alineación de cartera y escenarios";
   if (L === "climate risk integration") return "Integración analítica de riesgo climático y transición";
-  if (L === "climate risk management") return "Metodología, parametría y gestión de riesgo climático";
+  if (L === "climate risk management") return "Parametría y riesgo climático en balance y cartera";
   if (L === "esg data") return "Datos ESG, repositorios y gobierno del dato";
-  if (L === "mecanismos de financiación") return "Mecanismos e instrumentos de financiación";
-  return `Acompañamiento ESG (${lens})`;
+  if (L === "mecanismos de financiación") return "Instrumentos y líneas de financiación";
+  return `Encaje ESG en ${lens}`;
 }
 
 export function buildCredentialListSummary(
   c: CredentialEntry,
-  domain: string
+  _domain: string
 ): string {
+  const amBrief = AM_CATALOG_BRIEF_BY_FULL[c.full];
+  if (amBrief) return amBrief;
   if (c.listSummary) return c.listSummary;
   const displayTitle = formatCredentialListTitle(c);
-  const intro = lensIntro(c.lens);
-  return `${intro} — ${displayTitle}. Ámbito de actuación: ${domain}.`;
+  const hook = lensAmCatalogHook(c.lens);
+  return `${displayTitle}. ${hook}.`;
 }

@@ -59,7 +59,7 @@ export function CasoFichaView(props: CasoFichaViewProps) {
             onClick={onBack}
           >
             <ArrowLeft className="mr-2 h-4 w-4" aria-hidden />
-            Volver a casos
+            Volver a experiencias y referencias
           </Button>
           <Button
             type="button"
@@ -140,7 +140,7 @@ export function CasoFichaView(props: CasoFichaViewProps) {
                 Producto / interfaz
               </h2>
               <p className="text-slate-400 text-sm mb-6 max-w-2xl leading-relaxed">
-                Vista previa del tipo de solución o interfaz asociada al caso.
+                Representación esquemática del alcance o del flujo descrito en la ficha.
               </p>
               <div className="max-w-3xl mx-auto">
                 <FeaturedShowcasePreview kind={c.showcasePreview} />

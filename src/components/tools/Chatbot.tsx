@@ -24,13 +24,13 @@ function getGeminiApiKey(): string | undefined {
   return undefined;
 }
 
-const CONTACT_SYSTEM = `Eres el asistente de primer contacto de Nfq Advisory (ESG). Tu función NO es cerrar casos ni dar asesoramiento vinculante.
-- Ayuda al usuario a concretar su necesidad (sector, tipo de entidad, plazos, regulación mencionada).
-- Indica qué línea de expertos encaja mejor: Sustainable Finance, Net Zero & ESG Risks, Reporting & Corporates, o combinación; menciona si hace falta apoyo transversal en datos/analytics/IA.
-- Para seguimiento humano, remite siempre al formulario de contacto de la página: no cites direcciones de correo concretas ni prometas quién responderá.
-- Sé breve, profesional y en español. Usa Markdown cuando ayude (listas cortas).`;
+const CONTACT_SYSTEM = `Asistente de primer contacto Nfq Advisory (gestoras y plataformas de inversión). No constituye asesoramiento jurídico ni de inversión.
+- Solicite contexto: entidad, fondo o mandato, normativa aplicable (SFDR, MiFID II/IDD, EET), dato y horizonte temporal.
+- Encaje: registro y clasificación de producto (SFDR vigente; horizonte de la propuesta SFDR 2.0); datos de cartera y EET; clima y stewardship o mercados privados; o combinación.
+- Derive al formulario de contacto de la página; no cite direcciones de correo ni comprometa interlocutor concreto.
+- Español, tono profesional y breve; Markdown si aporta claridad.`;
 
-const DEFAULT_SYSTEM = `Eres un asesor experto de la empresa 'ESG Nfq'. Tu objetivo es ayudar a los usuarios a entender la propuesta de valor de la empresa. Los pilares de servicio son: Sustainable Finance, Net Zero & ESG Risks y Reporting & Corporates; las capacidades de datos, analytics e IA son transversales a esos pilares. Responde de manera profesional, clara y concisa. Usa formato Markdown para estructurar tus respuestas.`;
+const DEFAULT_SYSTEM = `Asistente Nfq Advisory: sostenibilidad operativa en gestión de activos (SFDR vigente: arts. 8 y 9, PAIs, divulgación periódica; EET; propuesta SFDR 2.0 como contexto; MiFID II/IDD; datos de cartera; stewardship; mercados privados; integración con sistemas y reporting). Respuestas concisas en español, registro ejecutivo. Markdown permitido.`;
 
 type Message = {
   id: string;
@@ -49,9 +49,9 @@ type ChatSession = {
 export function Chatbot({ variant = "default" }: ChatbotProps) {
   const isContact = variant === "contact";
   const welcomeDefault =
-    "¡Hola! Soy tu asesor virtual de ESG Nfq. ¿En qué puedo ayudarte hoy sobre nuestra propuesta de valor en finanzas sostenibles, Net Zero y riesgos ESG, o Reporting & Corporates?";
+    "Indique en qué ámbito necesita orientación: SFDR, MiFID II/IDD, EET, datos de cartera o stewardship en gestión de activos.";
   const welcomeContact =
-    "Hola. Cuéntame en unas frases tu caso (entidad, urgencia y tema: por ejemplo taxonomía, cartera, memorias CSRD, riesgo climático…). Te orientaré sobre qué línea de servicio encaja mejor. Para que un experto retome tu caso con detalle, completa el **formulario de contacto** de esta página: tu mensaje llegará a quien corresponda.";
+    "Describa en breve la entidad o plataforma, el producto o mandato, y la normativa relevante (SFDR, MiFID II/IDD, EET) si aplica. Para el detalle del encargo, utilice el formulario de contacto de esta página.";
 
   const [messages, setMessages] = useState<Message[]>([
     { id: "1", role: "model", content: isContact ? welcomeContact : welcomeDefault },
@@ -123,7 +123,7 @@ export function Chatbot({ variant = "default" }: ChatbotProps) {
           id: (Date.now() + 1).toString(),
           role: "model",
           content:
-            "El asistente no está disponible: falta configurar la clave de API de Gemini (`VITE_GEMINI_API_KEY` o `GEMINI_API_KEY` en `.env.local`). Mientras tanto, usa el **formulario de contacto** de esta página.",
+            "El asistente no está disponible: falta configurar la clave de API de Gemini (`VITE_GEMINI_API_KEY` o `GEMINI_API_KEY` en `.env.local`). Mientras tanto, usa el formulario de contacto de esta página.",
         },
       ]);
       setIsLoading(false);
@@ -152,17 +152,17 @@ export function Chatbot({ variant = "default" }: ChatbotProps) {
         raw.includes("generativelanguage.googleapis.com");
       const friendly = blocked
         ? [
-            "**La API de Gemini está bloqueada para esta clave** (Google devuelve `API_KEY_SERVICE_BLOCKED` o permiso denegado). Suele deberse a la configuración en Google Cloud / IA, no al código de la web.",
+            "La API de Gemini está bloqueada para esta clave (Google devuelve `API_KEY_SERVICE_BLOCKED` o permiso denegado). Suele deberse a la configuración en Google Cloud / IA, no al código de la web.",
             "",
-            "**Qué revisar:**",
-            "1. Crea o usa una clave desde **[Google AI Studio](https://aistudio.google.com/apikey)** (recomendado para Gemini) y pégala en `VITE_GEMINI_API_KEY` en `.env.local`.",
-            "2. Si usas clave de **Google Cloud Console**: en *APIs y servicios* → *Biblioteca*, activa **Generative Language API**. En *Credenciales*, edita la clave y en *Restricciones de API* permite esa API (o quita restricciones para probar).",
-            "3. Comprueba **políticas de organización** del proyecto: a veces bloquean `generativelanguage.googleapis.com`.",
-            "4. **Facturación**: algunos proyectos exigen cuenta de facturación activa en GCP.",
+            "Qué revisar:",
+            "1. Crea o usa una clave desde Google AI Studio (https://aistudio.google.com/apikey), recomendado para Gemini, y pégala en `VITE_GEMINI_API_KEY` en `.env.local`.",
+            "2. Si usas clave de Google Cloud Console: en APIs y servicios → Biblioteca, activa Generative Language API. En Credenciales, edita la clave y en Restricciones de API permite esa API (o quita restricciones para probar).",
+            "3. Comprueba políticas de organización del proyecto: a veces bloquean `generativelanguage.googleapis.com`.",
+            "4. Facturación: algunos proyectos exigen cuenta de facturación activa en GCP.",
             "",
-            "Mientras lo solucionas, puedes usar el **formulario de contacto** de esta página.",
+            "Mientras lo solucionas, puedes usar el formulario de contacto de esta página.",
           ].join("\n")
-        : `No pude completar la respuesta. ${raw.slice(0, 280)}${raw.length > 280 ? "…" : ""}\n\nRevisa la clave, el modelo **${GEMINI_MODEL}** y vuelve a intentar, o usa el formulario de contacto.`;
+        : `No pude completar la respuesta. ${raw.slice(0, 280)}${raw.length > 280 ? "…" : ""}\n\nRevisa la clave, el modelo ${GEMINI_MODEL} y vuelve a intentar, o usa el formulario de contacto.`;
       setMessages((prev) => [
         ...prev,
         {
@@ -186,12 +186,12 @@ export function Chatbot({ variant = "default" }: ChatbotProps) {
     <div className="flex flex-col h-full min-h-[360px] max-h-[520px]">
       <div className="mb-3 shrink-0">
         <h3 className="text-lg font-bold text-white">
-          {isContact ? "Orientación previa al contacto" : "Asesor ESG Nfq"}
+          {isContact ? "Orientación previa al contacto" : "Asistente Nfq · Asset Management"}
         </h3>
         <p className="text-xs text-slate-500 leading-snug">
           {isContact
-            ? "Sugerencias sobre el tipo de experto; la respuesta definitiva la dará el equipo."
-            : "Resuelve dudas sobre servicios y capacidades."}
+            ? "Orientación general; el equipo formaliza alcance y responsables."
+            : "Capacidades en gestoras y plataformas de inversión."}
         </p>
       </div>
 
@@ -270,7 +270,7 @@ export function Chatbot({ variant = "default" }: ChatbotProps) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder={isContact ? "Describe tu caso o duda…" : "Escribe tu pregunta…"}
+          placeholder={isContact ? "Contexto, normativa y plazo…" : "Escriba su consulta…"}
           className="flex-1 bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus-visible:ring-amber-500 text-sm h-9"
           disabled={isLoading}
           autoComplete="off"

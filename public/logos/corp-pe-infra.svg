@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 44" fill="none" role="img" aria-label="Private equity e infraestructura">
+  <text
+    x="130"
+    y="19"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="13"
+    font-weight="700"
+    fill="#334155"
+  >Private equity</text>
+  <text
+    x="130"
+    y="36"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="12"
+    font-weight="600"
+    fill="#64748b"
+  >&amp; infraestructura</text>
+</svg>

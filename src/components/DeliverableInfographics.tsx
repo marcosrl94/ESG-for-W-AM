@@ -407,15 +407,34 @@ export type DeliverableGraphicKey =
 const LENS_GRAPHICS: Record<string, DeliverableGraphicKey[]> = {
   Marcaje: ["tagging", "kpi", "roadmap", "framework"],
   Frameworks: ["framework", "taxonomy", "spo", "disclosure"],
-  Reporting: ["materiality", "eba", "disclosure", "heatmap"],
-  "Net Zero": ["hdc", "ngfs", "roadmap", "heatmap"],
+  Reporting: ["materiality", "disclosure", "lineage", "taxonomy"],
+  "Net Zero": ["hdc", "ngfs", "lineage", "heatmap"],
   DNSH: ["dnsh", "framework", "taxonomy", "disclosure"],
-  "Climate Risk Management": ["heatmap", "eba", "lineage", "analytics"],
+  "Climate Risk Management": ["heatmap", "ngfs", "lineage", "analytics"],
   "Climate Risk Integration": ["analytics", "lineage", "ngfs", "heatmap"],
   "ESG Data": ["lineage", "analytics", "kpi", "roadmap"],
   "Portfolio Alignment": ["pa", "ngfs", "lineage", "materiality"],
   "Mecanismos de financiación": ["capital", "spo", "framework", "roadmap"],
 };
+
+/** Cuatro entregables por ficha de caso destacado: alineados al encargo concreto, no solo al dominio. */
+const FEATURED_CASE_DELIVERABLE_KEYS: Record<string, DeliverableGraphicKey[]> = {
+  "helena-bbva-amgw": ["lineage", "analytics", "pa", "roadmap"],
+  "am-regulatory-reporting": ["disclosure", "taxonomy", "tagging", "lineage"],
+  "am-product-governance": ["framework", "tagging", "taxonomy", "roadmap"],
+  "am-pias-pais-reporting": ["lineage", "kpi", "pa", "heatmap"],
+  "nz-alquid": ["hdc", "ngfs", "lineage", "analytics"],
+  "support-cris-climate-risk": ["heatmap", "ngfs", "analytics", "lineage"],
+  "support-mifid-esg-operativo": ["tagging", "kpi", "lineage", "roadmap"],
+};
+
+function deliverablesForFeaturedCase(caseId: string, domain: string): DeliverableGraphicKey[] {
+  const specific = FEATURED_CASE_DELIVERABLE_KEYS[caseId];
+  if (specific) return specific;
+  if (domain === "Cartera y clima") return ["hdc", "ngfs", "lineage", "analytics"];
+  if (domain === "Datos y regulación") return ["disclosure", "lineage", "tagging", "taxonomy"];
+  return ["framework", "tagging", "taxonomy", "roadmap"];
+}
 
 const CAPTIONS: Record<DeliverableGraphicKey, string[]> = {
   tagging: ["Árbol de decisión de marcaje", "Flujo operación → etiqueta", "Criterios y evidencias"],
@@ -486,7 +505,7 @@ export function getGraphicsForLens(lens: string): DeliverableGraphicKey[] {
 
 export function CaseDeliverableGallery({
   lens,
-  domain,
+  domain: _domain,
   slug,
 }: {
   lens: string;
@@ -498,21 +517,8 @@ export function CaseDeliverableGallery({
   const rotate = (seed >> 3) % keys.length;
   const ordered = [...keys.slice(rotate), ...keys.slice(0, rotate)].slice(0, 4);
 
-  const domainHint =
-    domain === "Net Zero & ESG Risks"
-      ? "Entregables tipo: métricas de carbono, escenarios climáticos y capa de riesgos."
-      : domain === "Reporting & Corporates"
-        ? "Entregables tipo: informes, materialidad y paquetes para supervisor o mercado."
-        : "Entregables tipo: marcos, marcaje y criterios de producto sostenible.";
-
   return (
-    <div className="space-y-6">
-      <p className="text-sm text-slate-400 max-w-2xl leading-relaxed">
-        Infografías simuladas coherente con el lente <span className="text-slate-300 font-medium">{lens}</span> y el ámbito{" "}
-        <span className="text-slate-300 font-medium">{domain}</span>. {domainHint} Cada ficha combina cuatro vistas de
-        entregables habituales; la variación visual depende del identificador del caso.
-      </p>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
         {ordered.map((key, i) => {
           const captions = CAPTIONS[key];
           const caption = captions[(seed + i) % captions.length] ?? captions[0];
@@ -529,12 +535,11 @@ export function CaseDeliverableGallery({
             </figure>
           );
         })}
-      </div>
     </div>
   );
 }
 
-/** Casos destacados: infografías acordes al dominio del caso (ALQUID, transición, CSRD). */
+/** Casos destacados: infografías acordes al encargo concreto (id de caso), no solo al dominio. */
 export function FeaturedCaseDeliverableGallery({
   domain,
   caseId,
@@ -543,19 +548,10 @@ export function FeaturedCaseDeliverableGallery({
   caseId: string;
 }) {
   const seed = hashSeed(caseId);
-  const keys: DeliverableGraphicKey[] =
-    domain === "Net Zero & ESG Risks"
-      ? ["hdc", "ngfs", "analytics", "lineage"]
-      : domain === "Reporting & Corporates"
-        ? ["materiality", "disclosure", "eba", "taxonomy"]
-        : ["framework", "taxonomy", "tagging", "spo"];
+  const keys = deliverablesForFeaturedCase(caseId, String(domain));
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-slate-400 max-w-2xl">
-        Entregables representativos del arquetipo de proyecto (además de la vista previa de producto anterior).
-      </p>
-      <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 sm:grid-cols-2">
         {keys.map((key, i) => {
           const captions = CAPTIONS[key];
           const caption = captions[(seed + i) % captions.length] ?? captions[0];
@@ -571,7 +567,6 @@ export function FeaturedCaseDeliverableGallery({
             </figure>
           );
         })}
-      </div>
     </div>
   );
 }

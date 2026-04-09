@@ -59,47 +59,47 @@ export default function App() {
   const navItems = [
     { id: "equipo", label: "Nuestro equipo" },
     { id: "servicios", label: "Nuestros servicios" },
-    { id: "casos", label: "Nuestros casos de éxito" },
+    { id: "casos", label: "Experiencias y referencias" },
     { id: "contacto", label: "Contacto expertos" },
   ] as const;
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-50 font-sans selection:bg-amber-500/30 selection:text-white">
-      <header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-50 relative w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
+        <div className="container mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
-            className="flex items-center gap-3 min-w-0 cursor-pointer text-left rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+            className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 overflow-hidden cursor-pointer text-left rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
             onClick={() => setActiveTab("servicios")}
           >
             <div className="shrink-0 rounded-lg bg-white px-2 py-1.5 shadow-sm shadow-black/20 ring-1 ring-slate-200/90 sm:rounded-xl sm:px-2.5 sm:py-2">
               <img
                 src="/nfq-logo.png"
                 alt="nfq — Beyond Consulting"
-                className="h-7 w-auto max-w-[min(220px,48vw)] object-contain object-left sm:h-9"
+                className="h-7 w-auto max-w-[min(150px,42vw)] sm:max-w-[min(200px,35vw)] md:max-w-[min(220px,30vw)] object-contain object-left sm:h-9"
                 width={938}
                 height={499}
                 decoding="async"
               />
             </div>
-            <span className="font-medium text-sm sm:text-lg tracking-tight text-slate-400 border-l border-slate-700 pl-3 shrink-0 hidden sm:inline">
-              ESG Advisory
+            <span className="hidden sm:block font-medium text-sm md:text-base lg:text-lg tracking-tight text-slate-400 border-l border-slate-700 pl-2 sm:pl-3 min-w-0 truncate">
+              ESG · Asset Management
             </span>
           </button>
-          
-          <nav className="hidden md:flex items-center gap-6">
+
+          <nav className="hidden md:flex items-center gap-2 lg:gap-5 xl:gap-6 shrink-0">
             {navItems.map((item) => (
-              <button 
+              <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`text-sm font-medium transition-colors hover:text-amber-500 ${activeTab === item.id ? "text-amber-500 border-b-2 border-amber-500 py-5" : "text-slate-400 py-5"}`}
+                className={`shrink-0 text-xs lg:text-sm font-medium transition-colors hover:text-amber-500 whitespace-nowrap ${activeTab === item.id ? "text-amber-500 border-b-2 border-amber-500 py-5" : "text-slate-400 py-5"}`}
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
-          <div className="md:hidden">
+          <div className="md:hidden shrink-0">
             <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-slate-300 hover:text-white hover:bg-slate-800">
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </Button>
@@ -128,14 +128,22 @@ export default function App() {
       <main>
         {activeTab === "equipo" && (
           <div className="animate-in fade-in duration-500">
-            <Hero variant="equipo" onCtaClick={scrollEquipoAbout} />
+            <Hero
+              variant="equipo"
+              onCtaClick={scrollEquipoAbout}
+              onSecondaryCtaClick={() => setActiveTab("contacto")}
+            />
             <About />
           </div>
         )}
         
         {activeTab === "servicios" && (
           <div className="animate-in fade-in duration-500">
-            <Hero variant="servicios" onCtaClick={goToServiciosPilares} />
+            <Hero
+              variant="servicios"
+              onCtaClick={goToServiciosPilares}
+              onSecondaryCtaClick={() => setActiveTab("casos")}
+            />
             <Pillars />
           </div>
         )}
@@ -181,7 +189,7 @@ export default function App() {
               <figure className="min-w-0 text-center sm:text-left">
                 <blockquote className="border-l-2 border-amber-500/50 pl-4 text-left">
                   <p className="text-base sm:text-lg leading-relaxed italic text-slate-300">
-                    «El valor está en cerrar la brecha entre lo que exige el marco normativo y lo que el balance puede sostener: traducir datos, riesgo y producto en reglas claras para conceder, invertir y reportar con criterio.»
+                    «SFDR, MiFID y el dato de cartera deben ser coherentes entre registro, folleto y sistemas: cuando no lo son, la brecha suele estar en la cadena operativa y el dato, no en la ambición de la política.»
                   </p>
                 </blockquote>
                 <figcaption className="mt-4 pl-4 text-left text-sm">
@@ -194,7 +202,7 @@ export default function App() {
 
           <div className="border-t border-slate-800 pt-8 text-center">
             <p className="mb-6 max-w-md mx-auto">
-              Acompañamos a nuestros clientes en la transición hacia modelos financieros sostenibles, conectando regulación, producto e impacto.
+              Gestoras y plataformas: EET, PAIs/PIAs, idoneidad MiFID y reporting de producto con trazabilidad hasta maestros de datos y operaciones.
             </p>
             <p className="text-sm text-slate-500">
               © 2026 Nfq. Todos los derechos reservados.

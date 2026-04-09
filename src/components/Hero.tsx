@@ -3,18 +3,22 @@ import { ArrowRight } from "lucide-react";
 
 const HERO_COPY = {
   servicios: {
-    title: "Nuestros servicios",
-    accent: "ESG & Sustainable Finance",
+    eyebrow: "NFQ ADVISORY | ASSET MANAGEMENT",
+    title: "Sostenibilidad en gestoras,",
+    accent: "con reglas en datos y sistemas",
     description:
-      "Diseñamos e implementamos mandatos end-to-end para banca, gestoras y grandes corporaciones: política y marcos de financiación sostenible, métricas y riesgo climático, reporting CSRD/EINF y distribución MiFID/SFDR —con datos, modelos e IA como capa transversal.",
-    cta: "Descubrir capacidades",
+      "MiFID II/IDD (preferencias e idoneidad), registro y divulgación SFDR en el marco vigente (arts. 8/9, PAIs, periodic disclosure), fichas EET y lectura de la propuesta SFDR 2.0: implantación en maestros de datos, procesos y reporting de fondos y mandatos —con trazabilidad en sistemas, no en documentación aislada.",
+    cta: "Ver capacidades en Asset Management",
+    secondaryCta: "Ver experiencias representativas",
   },
   equipo: {
-    title: "Nuestro equipo",
-    accent: "Talento senior, visión global",
+    eyebrow: "NFQ ADVISORY | ASSET MANAGEMENT",
+    title: "RI, producto y middle office",
+    accent: "en el mismo hilo de datos",
     description:
-      "Profesionales multidisciplinares que unen regulación, riesgo, tecnología y negocio para traducir la sostenibilidad en decisiones ejecutables en la cúpula y en las áreas de origen.",
-    cta: "Ver alcance y footprint",
+      "Perfiles que integran registro y clasificación de producto (SFDR; marco vigente y preparación ante la evolución del marco normativo), datos de cartera, operaciones y TI: alineación entre compliance, producto y gestión en exclusiones, controles y entregables a distribución.",
+    cta: "Ver alcance y relevancia",
+    secondaryCta: "Hablar con un experto",
   },
 } as const;
 
@@ -23,9 +27,10 @@ type HeroVariant = keyof typeof HERO_COPY;
 type HeroProps = {
   variant: HeroVariant;
   onCtaClick?: () => void;
+  onSecondaryCtaClick?: () => void;
 };
 
-export function Hero({ variant, onCtaClick }: HeroProps) {
+export function Hero({ variant, onCtaClick, onSecondaryCtaClick }: HeroProps) {
   const copy = HERO_COPY[variant];
 
   return (
@@ -35,7 +40,7 @@ export function Hero({ variant, onCtaClick }: HeroProps) {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl">
-          <p className="text-sm font-medium uppercase tracking-widest text-amber-500/90 mb-3">Nfq Advisory</p>
+          <p className="text-sm font-medium uppercase tracking-widest text-amber-500/90 mb-3">{copy.eyebrow}</p>
           <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-6">
             {copy.title}
             <span className="block text-amber-500 mt-2 text-4xl lg:text-6xl">{copy.accent}</span>
@@ -51,6 +56,17 @@ export function Hero({ variant, onCtaClick }: HeroProps) {
               {copy.cta}
               <ArrowRight className="ml-2 w-5 h-5" aria-hidden />
             </Button>
+            {onSecondaryCtaClick ? (
+              <Button
+                type="button"
+                size="lg"
+                variant="outline"
+                className="border-slate-500 text-slate-100 hover:bg-slate-800 hover:text-white"
+                onClick={() => onSecondaryCtaClick()}
+              >
+                {copy.secondaryCta}
+              </Button>
+            ) : null}
           </div>
         </div>
       </div>

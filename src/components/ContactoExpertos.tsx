@@ -11,10 +11,10 @@ import { Send } from "lucide-react";
 const MAILTO_RECIPIENTS = "martin.sanz@nfq.es,marcos.rodriguez@nfq.es";
 
 const AREAS = [
-  { value: "sustainable-finance", label: "Sustainable Finance" },
-  { value: "net-zero-risks", label: "Net Zero & ESG Risks" },
-  { value: "reporting-corporates", label: "Reporting & Corporates" },
-  { value: "varias", label: "Varias / aún no lo tengo claro" },
+  { value: "operating-model", label: "Modelo y producto y registro SFDR (marco vigente; Anexo II)" },
+  { value: "datos-reporting", label: "Datos y regulación: cartera, PAIs, EET y MiFID II/IDD" },
+  { value: "stewardship-private", label: "Cartera y clima: stewardship, voto y private markets ESG" },
+  { value: "varias", label: "Varias áreas / priorización pendiente" },
 ] as const;
 
 export function ContactoExpertos() {
@@ -28,7 +28,7 @@ export function ContactoExpertos() {
 
   const buildMailto = () => {
     const areaLabel = AREAS.find((a) => a.value === area)?.label ?? area;
-    const subject = encodeURIComponent(`Consulta ESG Advisory — ${empresa || "Sin empresa"} — ${areaLabel}`);
+    const subject = encodeURIComponent(`Consulta ESG AM — ${empresa || "Sin empresa"} — ${areaLabel}`);
     const body = encodeURIComponent(
       [
         `Nombre: ${nombre}`,
@@ -55,11 +55,9 @@ export function ContactoExpertos() {
     <section className="py-12 md:py-16 min-h-[calc(100vh-4rem)]">
       <div className="container mx-auto px-4 max-w-6xl">
         <header className="mb-10 max-w-3xl">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">Contacto con expertos ESG</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">Contacto con expertos</h1>
           <p className="text-lg text-slate-400 leading-relaxed">
-            Cuéntanos tu caso y te pondremos en contacto con las personas adecuadas del equipo Nfq Advisory. Puedes
-            enviar una solicitud formal con el formulario o, si lo prefieres, usar el asistente para orientarte sobre el
-            tipo de perfil que mejor encaja antes de escribirnos.
+            Consultas sobre SFDR, MiFID II/IDD, EET o datos de cartera en entornos de gestión de activos. Utilice el formulario para un requerimiento completo o el asistente para una orientación previa.
           </p>
         </header>
 
@@ -69,8 +67,7 @@ export function ContactoExpertos() {
               <CardHeader className="border-b border-slate-700">
                 <CardTitle className="text-xl text-white">Solicitud de contacto</CardTitle>
                 <CardDescription className="text-slate-400">
-                  Completa los campos y pulsa enviar: se abrirá tu cliente de correo con el mensaje listo para remitirlo al
-                  equipo ESG Advisory (quien corresponda dará continuidad a tu caso).
+                  El envío abre su cliente de correo con el mensaje estructurado para el equipo.
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-6">
@@ -133,7 +130,7 @@ export function ContactoExpertos() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="contact-area" className="text-slate-300">
-                      Área que mejor encaja con tu caso
+                      Área que mejor encaja con su caso
                     </Label>
                     <select
                       id="contact-area"
@@ -150,7 +147,7 @@ export function ContactoExpertos() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="contact-msg" className="text-slate-300">
-                      Describe tu necesidad <span className="text-amber-500">*</span>
+                      Describa su necesidad <span className="text-amber-500">*</span>
                     </Label>
                     <Textarea
                       id="contact-msg"
@@ -164,8 +161,8 @@ export function ContactoExpertos() {
                   </div>
                   {sentHint && (
                     <p className="text-sm text-amber-500/90" role="status">
-                      Si no se abrió el correo, comprueba que tengas un cliente de correo configurado y vuelve a pulsar
-                      enviar, o copia el borrador desde tu aplicación de correo.
+                      Si no se abrió el correo, compruebe que tenga un cliente de correo configurado y vuelva a pulsar
+                      enviar, o copie el borrador desde su aplicación de correo.
                     </p>
                   )}
                   <Button type="submit" className="w-full sm:w-auto bg-amber-500 text-slate-900 hover:bg-amber-400">
@@ -182,8 +179,7 @@ export function ContactoExpertos() {
               <CardHeader className="border-b border-slate-700">
                 <CardTitle className="text-xl text-white">Asistente para orientación</CardTitle>
                 <CardDescription className="text-slate-400">
-                  No sustituye el contacto con el equipo: te ayuda a concretar el tipo de experto o servicio antes de
-                  escribir el formulario.
+                  Orientación de primer nivel; el formulario recoge el alcance detallado.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-4 sm:p-6">
