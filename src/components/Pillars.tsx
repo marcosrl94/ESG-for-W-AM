@@ -12,9 +12,9 @@ export function Pillars() {
             Pilares, casos de uso y capacidades
           </h2>
           <p className="text-lg text-slate-400 leading-relaxed">
-            Cuatro vistas complementarias: producto, cumplimiento normativo y cartera se tratan de forma diferenciada para
-            ofrecer respuestas accionables sin solapamiento. La vista global orienta el mapa; el detalle se despliega por
-            dimensión de servicio.
+            En NFQ Advisory abordamos tres pilares complementarios —producto, divulgación e impacto— con equipos
+            especializados en cada dimensión. La visión global sitúa el conjunto de capacidades; cada pestaña desarrolla
+            el detalle y la propuesta de valor para su gestora.
           </p>
         </div>
 

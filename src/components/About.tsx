@@ -8,7 +8,7 @@ export function About() {
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-white mb-4">NFQ · Base para desplegar en gestoras</h2>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-            Más de 15 años en proyectos financieros complejos; equipos multidisciplinares y presencia internacional. Tres líneas complementarias —Advisory, Tech &amp; Data y Ops— para llevar SFDR y MiFID desde la política al maestro de datos, la cartera y el reporting, integrados en sistemas y controles, no en documentación desconectada.
+            Transformamos la complejidad normativa en eficiencia operativa. Con más de 15 años de especialización en servicios financieros, integramos criterios ESG en toda la cadena de valor: desde la definición de políticas y el cumplimiento de SFDR y MiFID II hasta la integración en el maestro de datos y en los motores de cartera. Más allá de la documentación, implementamos soluciones tecnológicas y operativas que conectan la sostenibilidad con el modelo de negocio de la gestora.
           </p>
         </div>
 
@@ -57,42 +57,54 @@ export function About() {
         <div className="bg-slate-800/30 rounded-2xl p-8 lg:p-12 border border-slate-800">
           <h3 className="text-2xl font-bold text-white mb-3 text-center">Qué aportamos en una gestora</h3>
           <p className="text-slate-400 text-center max-w-xl mx-auto mb-10 text-sm leading-relaxed">
-            Producto, datos y operaciones con el mismo vocabulario que W&amp;AM: registro CNMV, cartera y sistemas.
+            Producto, datos y operaciones alineados con el registro ante la CNMV, la cartera y los sistemas de gestión.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-700">
-              <h4 className="text-xl font-bold text-amber-500 mb-3 border-b border-slate-700 pb-2">SFDR y producto UCITS/mandatos</h4>
+              <h4 className="text-xl font-bold text-amber-500 mb-3 border-b border-slate-700 pb-2">SFDR y Estrategia de producto</h4>
               <p className="text-slate-400 text-sm mb-3">
-                Registro y clasificación bajo el marco vigente (arts. 8/9, Anexo II, PAIs a nivel producto); coherencia con exclusiones y con KIID/DICI y canal. Horizonte: alinear datos y gobierno con la propuesta SFDR 2.0 (sujeta a trámite en la UE).
+                Alineación entre la ambición estratégica de la entidad, la oferta de productos y la documentación regulatoria asociada:
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
-                <li>• Clasificación y cambios de política</li>
-                <li>• PAIs / PIAs e idoneidad MiFID</li>
-                <li>• UCITS, institucional y carteras separadas</li>
+              <ul className="space-y-2 text-sm text-slate-300 font-medium leading-relaxed">
+                <li>
+                  ● <strong className="text-slate-200 font-semibold">Registro y clasificación:</strong> Categorización conforme al marco vigente (arts. 8 y 9) con coherencia entre exclusiones, documentación precontractual (KIID/DICI) y canal de distribución.
+                </li>
+                <li>
+                  ● <strong className="text-slate-200 font-semibold">Preparación SFDR 2.0:</strong> Estructuras de gobierno y de datos ante la evolución normativa; integración de métricas de incidencias adversas (PIA) y pruebas de idoneidad MiFID con automatización donde proceda.
+                </li>
+                <li>
+                  ● <strong className="text-slate-200 font-semibold">Estrategia de inversión:</strong> Acompañamiento en el diseño de productos, mandatos y carteras separadas con criterios de sostenibilidad integrados en vehículos diversos (p. ej. gestión discrecional, coinversión, IIC, unit-linked).
+                </li>
               </ul>
             </div>
 
             <div className="bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-700">
-              <h4 className="text-xl font-bold text-amber-500 mb-3 border-b border-slate-700 pb-2">Datos de cartera y reporting</h4>
+              <h4 className="text-xl font-bold text-amber-500 mb-3 border-b border-slate-700 pb-2">Datos y Reporting</h4>
               <p className="text-slate-400 text-sm mb-3">
-                Maestro de instrumentos, performance y capa ESG: mismos números para gestor, risk y cliente.
+                Maestros coherentes de instrumentos, rentabilidades y capa ESG, con trazabilidad desde la captura del dato hasta la explotación y el reporting.
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
-                <li>• Linaje hasta posición y benchmark</li>
-                <li>• Controles y reconciliaciones</li>
-                <li>• Salidas a retail, institucional y B2B2C</li>
+              <ul className="space-y-2 text-sm text-slate-300 font-medium leading-relaxed">
+                <li>
+                  ● <strong className="text-slate-200 font-semibold">Trazabilidad y linaje:</strong> Arquitectura de datos con linaje desde la posición hasta cartera y reporting.
+                </li>
+                <li>
+                  ● <strong className="text-slate-200 font-semibold">Controles y reconciliaciones:</strong> Motores de validación ex ante y ex post para alinear el dato reportado con el dato gestionado.
+                </li>
+                <li>
+                  ● <strong className="text-slate-200 font-semibold">Salidas multicanal:</strong> Generación automatizada de informes y plantillas (incl. EET) para distribución retail, institucional y modelos B2B2C, con una única fuente de verdad.
+                </li>
               </ul>
             </div>
 
             <div className="bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-700">
               <h4 className="text-xl font-bold text-amber-500 mb-3 border-b border-slate-700 pb-2">Operaciones, TI y private markets</h4>
               <p className="text-slate-400 text-sm mb-3">
-                Integración en OMS/PM y herramientas de reporting; DDQ y seguimiento en fondos cerrados sin duplicar Excel.
+                Integración de métricas ESG en sistemas de gestión y herramientas de reporting, con seguimiento de fondos alternativos y activos no cotizados.
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-300 font-medium">
-                <li>• Workflows y hand-offs</li>
-                <li>• Pruebas registro vs. datos</li>
-                <li>• PE/infra: evidencias a comité y LPs</li>
+              <ul className="space-y-2 text-sm text-slate-300 font-medium leading-relaxed">
+                <li>● Optimización de flujos de trabajo y menor dependencia de hojas de cálculo manuales</li>
+                <li>● Pruebas de consistencia entre registro legal y datos operativos</li>
+                <li>● Cuestionarios de diligencia debida (DDQ) para evidencias que soporten categorización y reporting</li>
               </ul>
             </div>
           </div>

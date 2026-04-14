@@ -19,7 +19,7 @@ import {
   buildEnrichedCatalog,
   findCredentialBySlug,
 } from "../lib/credentialMeta";
-import { isCredentialRelevantForAmWmCatalog } from "../lib/amCatalogFilter";
+import { getReutilizacionBadgeLabel } from "../data/credentialPortfolio";
 import {
   parseCasosHash,
   credentialFichaHref,
@@ -56,12 +56,12 @@ type TrackRecordStat = {
 
 const MANDATOS_EN_EJECUCION = "25+";
 
-function getTrackRecordStats(enEjecucion: string, referenciasAmWm: number): TrackRecordStat[] {
+function getTrackRecordStats(enEjecucion: string, referenciasVistaEstandar: number): TrackRecordStat[] {
   return [
     {
-      value: String(referenciasAmWm),
-      label: "Referencias (sector AM)",
-      hint: "Universo filtrado: gestión de activos, plataformas y reporting de producto",
+      value: String(referenciasVistaEstandar),
+      label: "Referencias (vista estándar)",
+      hint: "Núcleo AM y transversales; excluye la categoría «Otras referencias»",
       Icon: FolderKanban,
     },
     {
@@ -114,7 +114,7 @@ function getUnifiedCasosSectionCopy(domain: CasosDomainKey): { eyebrow: string; 
         title: "Profundidad y mandatos representativos",
         body:
           filterHint +
-          "Arriba, profundidad operativa (ALQUID, CRIS, MiFID ESG); debajo, mandatos representativos —p. ej. plataforma Helena VDC (BBVA AM&GW), gobierno de producto, cumplimiento (SFDR, MiFID II/IDD, EET) y reporting de cartera (PIA/PAI). Las fichas enlazan con el catálogo.",
+          "Arriba, profundidad operativa (ALQUID, CRIS, MiFID ESG); debajo, mandatos representativos —p. ej. plataforma de inversión institucional, gobierno de producto, cumplimiento (SFDR, MiFID II/IDD, EET) y reporting de cartera (PIA/PAI). Las fichas enlazan con el catálogo.",
       };
   }
 }
@@ -131,8 +131,8 @@ export function CasosDeExito() {
     []
   );
 
-  const enrichedCatalogAm = useMemo(
-    () => enrichedCatalogFull.filter((c) => isCredentialRelevantForAmWmCatalog(c)),
+  const enrichedCatalogDefaultView = useMemo(
+    () => enrichedCatalogFull.filter((c) => c.reutilizacion !== "anclajeEntidad"),
     [enrichedCatalogFull]
   );
 
@@ -174,19 +174,23 @@ export function CasosDeExito() {
 
   const filteredCredentials = useMemo(() => {
     const q = credentialQuery.trim().toLowerCase();
-    return enrichedCatalogAm.filter((c) => {
+    return enrichedCatalogDefaultView.filter((c) => {
       if (catalogDomain !== "Todos" && c.domain !== catalogDomain) return false;
       if (!q) return true;
+      const reuseLabel = getReutilizacionBadgeLabel(c.reutilizacion).toLowerCase();
       return (
         c.full.toLowerCase().includes(q) ||
         c.title.toLowerCase().includes(q) ||
         c.displayTitle.toLowerCase().includes(q) ||
         c.displayFull.toLowerCase().includes(q) ||
         c.lens.toLowerCase().includes(q) ||
-        c.domain.toLowerCase().includes(q)
+        c.domain.toLowerCase().includes(q) ||
+        c.reutilizacion.toLowerCase().includes(q) ||
+        reuseLabel.includes(q) ||
+        (c.referenciaClave && (q.includes("clave") || q.includes("referencia")))
       );
     });
-  }, [enrichedCatalogAm, credentialQuery, catalogDomain]);
+  }, [enrichedCatalogDefaultView, credentialQuery, catalogDomain]);
 
   const heroFlagship = useMemo(
     () => filteredHero.filter((c) => c.heroFlagship),
@@ -194,13 +198,13 @@ export function CasosDeExito() {
   );
   const heroRest = useMemo(() => filteredHero.filter((c) => !c.heroFlagship), [filteredHero]);
 
-  const trackStats = getTrackRecordStats(MANDATOS_EN_EJECUCION, enrichedCatalogAm.length);
+  const trackStats = getTrackRecordStats(MANDATOS_EN_EJECUCION, enrichedCatalogDefaultView.length);
   const casosSectionCopy = getUnifiedCasosSectionCopy(activeDomain);
 
   if (effectiveHashRoute.kind === "featured") {
     const cs = getFeaturedCaseById(effectiveHashRoute.id)!;
     return (
-      <section className="py-16 bg-slate-900 min-h-screen">
+      <section className="py-16 bg-slate-900 text-slate-100 min-h-screen">
         <div className="container mx-auto px-4 max-w-6xl">
           <CasoFichaView key={`d-${effectiveHashRoute.id}`} variant="featured" caseStudy={cs} />
         </div>
@@ -211,7 +215,7 @@ export function CasosDeExito() {
   if (effectiveHashRoute.kind === "cred") {
     const cr = findCredentialBySlug(enrichedCatalogFull, effectiveHashRoute.slug)!;
     return (
-      <section className="py-16 bg-slate-900 min-h-screen">
+      <section className="py-16 bg-slate-900 text-slate-100 min-h-screen">
         <div className="container mx-auto px-4 max-w-6xl">
           <CasoFichaView key={`c-${effectiveHashRoute.slug}`} variant="credential" credential={cr} />
         </div>
@@ -220,14 +224,14 @@ export function CasosDeExito() {
   }
 
   return (
-    <section id="casos-contenido" className="py-16 bg-slate-900 min-h-screen scroll-mt-24">
+    <section id="casos-contenido" className="py-16 bg-slate-900 text-slate-100 min-h-screen scroll-mt-24">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Experiencias y referencias</h2>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Referencias en gestión de activos y sostenibilidad financiera: plataforma de inversión, producto, marco
-            regulatorio (SFDR, MiFID, EET) y dato de cartera. El catálogo inferior reproduce el extracto de credenciales (
-            {CREDENTIALS_META.cataloguedReferences} fichas), filtrado a mandatos y plataformas de AM.
+            Trayectoria que combina dominio normativo con despliegue operativo en gestión de activos. El catálogo reúne más
+            de treinta credenciales seleccionadas, orientadas a la transformación de plataformas de inversión y al despliegue
+            de estándares ESG.
           </p>
         </div>
 
@@ -256,7 +260,7 @@ export function CasosDeExito() {
 
         <div className="mb-12 rounded-2xl border border-slate-700 bg-slate-950/50 p-6 sm:p-8 md:p-10">
           <p className="text-center text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-500 mb-2">
-            Presencia en clientes
+            Presencia en entidades
           </p>
           <p className="text-center text-sm text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed">
             {CLIENT_PRESENCE_TAGLINE}
@@ -354,9 +358,6 @@ export function CasosDeExito() {
                     </div>
                   </div>
                   <div className="p-5 sm:p-6 pt-4 flex flex-col flex-1">
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-amber-400/95 mb-2">
-                      BBVA AM&amp;GW — plataforma Helena
-                    </p>
                     <div className="flex flex-wrap items-center gap-2 mb-3">
                       <Badge
                         variant="secondary"
@@ -373,10 +374,6 @@ export function CasosDeExito() {
                       </Badge>
                     </div>
                     <h4 className="text-xl sm:text-2xl font-bold text-white mb-1 leading-snug">{c.title}</h4>
-                    <p className="text-sm text-amber-500/90 font-medium mb-3 flex items-center gap-2">
-                      <Building2 className="h-4 w-4 shrink-0 opacity-80" aria-hidden />
-                      {c.client}
-                    </p>
                     <p className="text-sm text-slate-400 leading-relaxed flex-1">{c.summary}</p>
                     <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                       <a
@@ -430,10 +427,6 @@ export function CasosDeExito() {
                           </Badge>
                         </div>
                         <h4 className="text-lg font-bold text-white mb-1 leading-snug">{c.title}</h4>
-                        <p className="text-sm text-amber-500/90 font-medium mb-3 flex items-center gap-2">
-                          <Building2 className="h-4 w-4 shrink-0 opacity-80" aria-hidden />
-                          {c.client}
-                        </p>
                         <p className="text-sm text-slate-400 leading-relaxed flex-1">{c.summary}</p>
                         <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                           <a
@@ -497,10 +490,6 @@ export function CasosDeExito() {
                         </Badge>
                       </div>
                       <h4 className="text-lg font-bold text-white mb-1 leading-snug">{c.title}</h4>
-                      <p className="text-sm text-amber-500/90 font-medium mb-3 flex items-center gap-2">
-                        <Building2 className="h-4 w-4 shrink-0 opacity-80" aria-hidden />
-                        {c.client}
-                      </p>
                       <p className="text-sm text-slate-400 leading-relaxed flex-1">{c.summary}</p>
                       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                         <a
@@ -528,7 +517,7 @@ export function CasosDeExito() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-6 sm:p-8 shadow-lg shadow-black/15">
+        <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-6 sm:p-8 shadow-lg shadow-black/15 text-slate-100">
           <div className="flex flex-col gap-4 mb-6">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
@@ -537,27 +526,27 @@ export function CasosDeExito() {
               <div className="min-w-0">
                 <h3 className="text-lg font-bold text-white">Catálogo de mandatos</h3>
                 <p className="text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed">
-                  Referencias del extracto global cribadas a{" "}
-                  <span className="text-slate-300">gestión de activos, plataformas y reporting de producto</span>
-                  .{" "}
-                  {filteredCredentials.length === enrichedCatalogAm.length ? (
+                  Mandatos del extracto de credenciales Nfq, priorizados para{" "}
+                  <span className="text-slate-300">gestión de activos y plataformas</span>. Documento fuente:{" "}
+                  <span className="text-slate-300 tabular-nums">{CREDENTIALS_META.cataloguedReferences}</span> fichas
+                  inventariadas. Acote la lista con el ámbito del catálogo y la búsqueda.{" "}
+                  {catalogDomain === "Todos" && !credentialQuery.trim() ? (
                     <>
-                      Listado completo: <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span>{" "}
-                      fichas con resumen ejecutivo y ficha detallada.
+                      Sin filtros de ámbito ni búsqueda:{" "}
+                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> mandatos con resumen
+                      ejecutivo y ficha detallada.
                     </>
                   ) : (
                     <>
-                      Se muestran{" "}
-                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> de{" "}
-                      <span className="text-slate-300 tabular-nums">{enrichedCatalogAm.length}</span> según filtros y
+                      Resultado:{" "}
+                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> mandatos según ámbito y
                       búsqueda.
                     </>
                   )}
                 </p>
                 <p className="text-xs text-slate-500 mt-2 max-w-3xl leading-relaxed">
-                  Cada resumen usa terminología de gestión de activos (IICs, mandatos, SFDR, cartera, plataformas,
-                  distribución). Temas: SFDR y EET, MiFID, PIAs/PAIs, exclusiones, maestros, reporting y riesgo climático en
-                  vehículos de inversión.
+                  Cada resumen ajusta el registro al mandato (IICs, SFDR, cartera, plataformas; u otros ámbitos cuando el
+                  encargo lo exige).
                 </p>
               </div>
             </div>
@@ -595,30 +584,23 @@ export function CasosDeExito() {
             {filteredCredentials.length > 0 ? (
               filteredCredentials.map((c) => (
                 <li key={c.slug} className="p-4 sm:p-5 hover:bg-slate-800/25 transition-colors">
-                  <div className="flex flex-col lg:flex-row lg:items-start gap-4">
-                    <div className="flex flex-wrap gap-2 shrink-0">
-                      <Badge className="bg-slate-800 text-amber-500/95 border border-slate-600 font-medium">
-                        {c.domain}
-                      </Badge>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-white text-base leading-snug">{c.displayTitle}</h4>
-                      <p className="text-xs text-slate-500 mt-1">{c.lens}</p>
-                      <p className="text-sm text-slate-400 mt-2 leading-relaxed">{c.brief}</p>
-                      <a
-                        href={credentialFichaHref(c.slug)}
-                        className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
-                      >
-                        Abrir ficha
-                        <ArrowRight className="h-4 w-4" aria-hidden />
-                      </a>
-                    </div>
+                  <div className="min-w-0">
+                    <h4 className="font-semibold text-white text-base leading-snug">{c.displayTitle}</h4>
+                    <p className="text-xs text-slate-500 mt-1">{c.lens}</p>
+                    <p className="text-sm text-slate-400 mt-2 leading-relaxed">{c.brief}</p>
+                    <a
+                      href={credentialFichaHref(c.slug)}
+                      className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
+                    >
+                      Abrir ficha
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </a>
                   </div>
                 </li>
               ))
             ) : (
               <li className="py-16 text-center text-sm text-slate-500 px-4">
-                No hay mandatos que coincidan con los criterios. Ajuste el ámbito con los filtros de esta sección o amplíe la búsqueda.
+                No hay mandatos que coincidan con los criterios. Ajuste el ámbito del catálogo o amplíe la búsqueda.
               </li>
             )}
           </ul>

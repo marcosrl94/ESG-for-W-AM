@@ -60,7 +60,7 @@ export default function App() {
     { id: "equipo", label: "Nuestro equipo" },
     { id: "servicios", label: "Nuestros servicios" },
     { id: "casos", label: "Experiencias y referencias" },
-    { id: "contacto", label: "Contacto expertos" },
+    { id: "contacto", label: "Contacto con expertos" },
   ] as const;
 
   return (

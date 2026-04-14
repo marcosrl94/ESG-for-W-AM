@@ -113,4 +113,12 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
     "Alineamiento con TCFD en divulgación de fondos y gestión de activos: métricas y narrativa para inversores.",
   "Climate Risk Management - Riesgos ambientales":
     "Riesgos ambientales en cartera y gestión de activos: integración en análisis y reporting.",
+  "Net Zero - ALQUID Net Zero":
+    "Alquid NetZero: intensidades y emisiones por ISIN y cartera, linaje y reporting climático sin cierres manuales paralelos.",
+  "ESG Data - GDO - ESG Assessment":
+    "Cuestionarios y taxonomía ESG por contraparte para captura estructurada de datos y calidad de información.",
+  "ESG Data - GDO - Asset Repository":
+    "Repositorio centralizado de información ESG a nivel activo para consumo en riesgo, cartera y reporting.",
+  "Marcaje - Helena VDC: sostenibilidad dentro de la plataforma":
+    "Sostenibilidad embebida en plataforma de inversión: mismo hilo que posición, producto y reporting.",
 };

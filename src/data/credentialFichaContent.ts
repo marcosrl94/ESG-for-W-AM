@@ -1477,7 +1477,55 @@ export const CREDENTIAL_FICHA_BY_SLUG: Record<string, CredentialFichaBody> = (
       "Informe integral de Riesgos Ambientales (resultados de todas las etapas del proyecto)",
       "Plan de Gestión Ambiental (acciones específicas a tomar en relación con los riesgos ambientales)"
     ]
-  }
+  },
+  "net-zero-alquid-net-zero": {
+    "challenge":
+      "Las gestoras necesitan una fuente única de intensidades y emisiones por ISIN y cartera, con linaje defendible y sin cierres manuales en paralelo.",
+    "approach": [
+      "Cálculo y linaje desde fuentes hasta vista de cartera y benchmark.",
+      "Proyección bajo escenarios de referencia y alineación con política de inversión.",
+    ],
+    "deliverables": [
+      "Definiciones y perimetraje alineados entre unidades",
+      "Base única para reporting climático y análisis de cartera",
+    ],
+  },
+  "esg-data-gdo-esg-assessment": {
+    "challenge":
+      "Generación de cuestionarios a contrapartes para la recopilación de datos ESG e integración en procesos de admisión y reporting.",
+    "approach": [
+      "Diseño de bloques temáticos ESG y personalización por sector y tipología de contraparte.",
+      "Evaluación de calidad y completitud de respuestas para consumo en riesgo y cartera.",
+    ],
+    "deliverables": [
+      "Definición de cuestionarios por bloque temático",
+      "Criterios de calidad de dato y trazabilidad a maestros",
+    ],
+  },
+  "esg-data-gdo-asset-repository": {
+    "challenge":
+      "Definición de un repositorio centralizado de información ESG a nivel activo para consumo transversal en la entidad.",
+    "approach": [
+      "Gobierno del dato y hoja de ruta de implementación.",
+      "Requerimientos funcionales y modelo de integración con sistemas de origen.",
+    ],
+    "deliverables": [
+      "Especificación funcional del repositorio",
+      "Diseño de gobierno y flujos de actualización",
+    ],
+  },
+  "marcaje-helena-vdc-sostenibilidad-dentro-de-la-plataforma": {
+    "challenge":
+      "La plataforma de inversión debe integrar sostenibilidad en el mismo hilo operativo que posición, producto y reporting.",
+    "approach": [
+      "Extensión de capacidades ESG en el ciclo de gestión de cartera y producto.",
+      "Trazabilidad hasta maestro de datos y vistas por ISIN o mandato.",
+    ],
+    "deliverables": [
+      "Funcionalidad ESG embebida en el flujo de gestión",
+      "Base común para supervisión y comité",
+    ],
+  },
 }
 ) as const;
 

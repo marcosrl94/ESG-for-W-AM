@@ -54,124 +54,113 @@ export const CASOS_PILLAR_COPY: Record<CasosDomainKey, CasosPillarCopy> = {
   Todos: {
     headline: "Mapa de capacidades por dimensión",
     lead:
-      "Cada pestaña responde a una pregunta de negocio distinta: qué producto se ofrece y cómo se gobierna (Modelo y producto), qué se declara y con qué dato (Datos y regulación), y qué hay invertido frente a clima y métricas (Cartera y clima). El paquete normativo detallado —SFDR 2.0, plantillas, EET— se desarrolla en Datos y regulación; criterios, comités y clasificación de vehículo, en Modelo y producto; emisiones, escenarios y PIA/PAI sobre posiciones, en Cartera y clima.",
-    useCases: [
-      "Modelo y producto: políticas, comités, RACI, criterios operativos y alineación folleto–cartera–distribución.",
-      "Datos y regulación: reporting, fichas, linaje, evidencias y preparación frente a reformas (p. ej. SFDR 2.0).",
-      "Cartera y clima: emisiones, escenarios, PIA/PAI, riesgo climático y stewardship a nivel de posición.",
-    ],
+      "Las inversiones pueden aportar sostenibilidad, transición climática e impacto positivo más allá del rendimiento financiero tradicional, integrando criterios ESG en todo el ciclo de decisión. La propuesta se articula en tres ejes que responden a preguntas de negocio concretas:",
+    useCases: [],
     capabilities: [
       {
-        title: "Modelo y producto",
+        title: "Modelo y Producto",
         body:
-          "Decisiones de producto, clasificación, exclusiones, gobierno entre equipos y mensaje hacia distribución. No sustituye al detalle de reporting ni al cómputo de métricas de cartera.",
+          "Gobernanza y oferta de producto: criterios para la gestión de la sostenibilidad y el diseño de vehículos, con apoyo a comités en el despliegue de la estrategia.",
       },
       {
-        title: "Datos y regulación",
+        title: "Datos y Regulación",
         body:
-          "Calidad de datos, periodic disclosure, EET y MiFID, controles y documentación ante supervisor. Concentra el trabajo sobre plantillas SFDR 2.0 y revelaciones.",
+          "Qué se declara y con qué fuente: paquete normativo (SFDR, Taxonomía, plantillas EET) con un hilo de datos único que asegura transparencia y calidad en el reporting.",
       },
       {
-        title: "Cartera y clima",
+        title: "Cartera y Clima",
         body:
-          "Composición, trayectorias, clima y stewardship con vista de inversión. Complementa al producto sin sustituir la ficha legal del fondo.",
+          "Inversión frente a métricas climáticas: emisiones, escenarios de transición e incidencias adversas sobre posiciones. Con un enfoque de extremo a extremo (E2E), la normativa se conecta con la operativa de cartera y distribución, apoyada en Advisory, Tech & Data y Ops.",
       },
     ],
   },
   "Modelo y producto": {
-    headline: "Modelo y producto — operativo y sostenible",
+    headline: "Modelo y producto",
     lead:
-      "Diseñamos gobierno, procesos y plataforma para que políticas y criterios se traduzcan en vehículos y mandatos con trazabilidad, y la promesa al cliente sea coherente con la cartera. El detalle de información periódica, SFDR/EET y paquetes contractuales se aborda en Datos y regulación; aquí el foco es modelo operativo, criterios y cadena comercial.",
+      "Definición del modelo de gobierno y de los objetivos de inversión sostenible (alcance de la oferta, sectores excluidos, entre otros), alineados con el grupo, el mercado y el marco regulatorio. Incluye el diseño y la estructuración de productos en mercados de capitales: fondos ESG y temáticos (clima, transición energética, impacto social), carteras sostenibles o unit-linked, así como la incorporación de las preferencias de sostenibilidad del inversor en asesoramiento y construcción de cartera.",
     useCases: [
-      "Clasificación SFDR (arts. 8/9), universos y umbrales; preparación ante cambios de marco sin duplicar el calendario de reporting.",
-      "Maestro y linaje con foco producto (etiquetas, vehículo, mandato); un criterio único desde front office a operaciones.",
-      "Distribución y asesoramiento: coherencia MiFID/EET en la red; arquetipos de plataforma (conectividad, catálogo, propuesta asistida).",
+      "Definición de objetivos de inversión sostenible en el marco del plan estratégico de la entidad, alineados con el mercado, la normativa y la estrategia del grupo.",
+      "Análisis integral de la entidad para identificar la exposición real de las carteras a sectores críticos definidos en su Política de Exclusiones.",
     ],
     capabilities: [
       {
-        title: "Modelo y producto — gobierno y criterios",
+        title: "Gobierno y estrategia",
         body:
-          "Criterios ESG operativos, exclusiones y umbrales con trazabilidad hasta posición; líneas de transición o alineación explícitas cuando la política lo requiera.",
+          "Definición de criterios de inversión y marcos de exclusión que establecen las bases para la generación de producto, asegurando un modelo de Gobernanza E2E capaz de soportar el crecimiento del negocio con rigor y transparencia.",
       },
       {
-        title: "Modelo y producto — maestros y datos",
+        title: "Clasificación y ciclo de vida",
         body:
-          "Maestros y etiquetado alineados con IICs y mandatos; una sola definición de dato entre producto y cartera. El detalle de periodic disclosure se trabaja en Datos y regulación.",
+          "Categorización de productos según los Artículos 8 y 9 de SFDR y la estructuración de comités de sostenibilidad, garantizando la coherencia normativa durante todo el ciclo de vida del vehículo de inversión.",
       },
       {
-        title: "Modelo y producto — clasificación y ciclo de vida",
+        title: "Preferencias y asesoramiento",
         body:
-          "Fichas, cambios de categoría y vínculo con el dato que alimentará reporting; traspaso claro al equipo que publica y audita cifras.",
+          "Integración de los requerimientos de MiFID II ESG en el modelo de relación, desarrollando tests de idoneidad avanzados que vinculan las preferencias de los clientes con el catálogo de productos de forma automática y consistente.",
       },
       {
-        title: "Modelo y producto — transición y plataforma",
+        title: "Implicación y engagement",
         body:
-          "Alineación entre gestión, comercial y asesoramiento; narrativa, perfil de inversor y evidencia en sistemas. En redes de distribución global, la integración suele apoyarse en capas de conectividad: catálogo unificado, datos de fondos y reglas ESG compartidas. Un patrón frecuente es habilitar construcción de carteras sostenibles o de transición en plataforma, con criterios y trazabilidad hacia el mismo linaje que soporta cumplimiento (referencia de patrón, sin identificación de cliente).",
-        visual: "distributionPlatformConnect",
+          "Diseño e implementación de políticas de implicación y de voto en junta (proxy voting), con el acompañamiento ESG a emisoras participadas para una gestión activa del impacto y de la creación de valor a largo plazo.",
       },
     ],
   },
   "Datos y regulación": {
     headline: "Datos y regulación — reporting y cumplimiento",
     lead:
-      "Aseguramos calidad de dato, linaje hasta la cifra publicada y coherencia entre lo declarado y lo operativo: precontractual, contractual, periodic disclosure y respuesta ante supervisor y auditoría. Centralizamos el hilo SFDR y SFDR 2.0 (plantillas, revelaciones, RTS) y MiFID/EET como obligación de información. El diseño de comité y criterio de producto corresponde a Modelo y producto; el análisis de escenarios sobre cartera, a Cartera y clima.",
+      "Por un lado, seguimiento y evaluación del desempeño ESG y del impacto de las inversiones, con referencias a benchmarks y reporting para inversores. Por otro, el conjunto de informes exigidos por la normativa: documentación precontractual, información periódica, interacción con el supervisor y plantillas EET. Prioridad en calidad del dato, linaje hasta la cifra publicada y coherencia entre lo declarado y lo operativo.",
     useCases: [
-      "Alineación entre declaraciones, fuentes, posición y etiquetas de reporting; transición a nuevas plantillas cuando el marco evolucione.",
-      "Preferencias MiFID, idoneidad y trazabilidad; integración OMS/CRM con el mensaje al inversor.",
-      "Evidencias, revisiones y respuesta a auditoría o inspección; gestión del cambio cuando se alteran clasificación o fuentes.",
+      "Construcción de un maestro de datos único que consolida métricas de proveedores externos y datos internos, garantizando la trazabilidad y calidad de la información para auditorías.",
+      "Integración en sistemas para explotar la información ESG en reporting regulatorio y en informes de gestión.",
+      "Diseño de un cuadro de mandos para el seguimiento de las carteras y demás soluciones de inversión.",
     ],
     capabilities: [
       {
-        title: "Datos y regulación — SFDR, MiFID y EET",
+        title: "Arquitectura de datos",
         body:
-          "Periodic disclosure, fichas y documentación precontractual y contractual; mapeo de campos y procesos a plantillas y revelaciones aplicables.",
+          "Diseño de arquitecturas que centralizan los atributos ESG del producto en un repositorio unificado, conectando el registro de producto con el maestro de datos para asegurar trazabilidad y calidad.",
       },
       {
-        title: "Datos y regulación — calidad y linaje",
+        title: "Evaluación de Proveedores y Metodologías",
         body:
-          "Validación, reconciliación y trazabilidad hasta el indicador publicado; bases auditables para taxonomía, PAI y métricas de informe, incluida la que interpreta Cartera y clima.",
+          "Asesoramiento en la selección de proveedores de datos (p. ej. Clarity AI, Sustainalytics) y revisión de metodologías para alinear la ingesta con los estándares de la gestora, SFDR (incluida la evolución hacia SFDR 2.0) y la Taxonomía.",
       },
       {
-        title: "Datos y regulación — controles y evidencias",
+        title: "Simulación de Carteras (Ex-ante/Ex-post)",
         body:
-          "Registro de evidencias y flujos de aprobación ante cambios de clasificación de producto o de fuente de datos.",
+          "Desarrollo de herramientas de simulación que permiten validar carteras frente a las preferencias de sostenibilidad del cliente antes y después de la inversión, cruzando perfiles de idoneidad con límites de sostenibilidad de forma dinámica.",
       },
       {
-        title: "Datos y regulación — sistemas y CRM",
+        title: "Reporting Regulatorio Automatizado",
         body:
-          "Consistencia entre preferencias del inversor, recomendación y declaraciones de producto y cartera en los sistemas operativos.",
+          "Implementación de SFDR y plantillas EET, automatizando la generación de informes para supervisores y clientes, garantizando que el dato sea coherente entre el folleto y el sistema.",
       },
     ],
   },
   "Cartera y clima": {
     headline: "Cartera y clima — métricas y stewardship",
     lead:
-      "Medimos composición, impacto y riesgo desde la cartera: emisiones, exposición climática, trayectorias y PIA/PAI asociados a las posiciones. No es redacción de precontrato ni workflow de clasificación del fondo (Modelo y producto), ni montaje del paquete regulatorio (Datos y regulación). La inversión en transición se interpreta aquí como exposición y alineación de cartera con trayectorias; el encaje con arts. 8/9 se gobierna en Modelo y producto.",
+      "Integración de riesgos climáticos (físicos y de transición) en la cartera mediante metodologías contrastadas y escenarios de estrés. Cálculo de huella de carbono y métricas de alineación (p. ej. PCAF) para que el dato alimente la decisión de inversión, no solo el reporting. Trazabilidad entre objetivos de descarbonización y cumplimiento (SFDR, PAIs), con el dato como activo para la gestora.",
     useCases: [
-      "Intensidad de emisiones, trayectorias y seguimiento frente a año base; escenarios de referencia (p. ej. NGFS) para comparar mandatos.",
-      "Riesgo climático físico y de transición en la cartera; datos de emisor y taxonomía en la medida en que alimenten métricas de posición.",
-      "PIA/PAI, stewardship y voto; contraste con lo declarado a nivel de producto cuando condicione la transparencia hacia el cliente.",
+      "Metodología PACTA para medir la convergencia de la cartera con escenarios de descarbonización (p. ej. Net Zero 2050) a nivel sectorial y de cartera.",
+      "Modelización de escenarios climáticos para evaluar la vulnerabilidad de los activos en cartera, integrando los resultados en los procesos de gestión de riesgos y admisión.",
+      "Evaluación de la resiliencia de las carteras frente a escenarios de transición y riesgos físicos, permitiendo cuantificar el impacto potencial en la valoración de los activos ante diferentes sendas de descarbonización, integrando métricas de riesgo climático en el marco de gestión de riesgos financieros de la entidad.",
     ],
     capabilities: [
       {
-        title: "Cartera y clima — métricas y transición",
+        title: "Análisis de Emisiones y Escenarios",
         body:
-          "Emisiones financiadas, intensidad y métricas de alineación; coherencia con posición y proveedores; capa de interpretación sobre el dato consolidado.",
+          "Definición e implementación de modelos avanzados para la medición de la intensidad de carbono y emisiones financiadas, proporcionando una visión proyectiva mediante el análisis de escenarios climáticos que permite evaluar la resiliencia de la inversión ante diferentes trayectorias de transición energética. Nuestro soporte se canaliza a través de la integración de soluciones de terceros o mediante nuestra propia solución, Alquid NetZero, diseñada específicamente para alinear las carteras con los objetivos globales de descarbonización.",
       },
       {
-        title: "Cartera y clima — escenarios y stress",
+        title: "Métricas PIA/PAI",
         body:
-          "Escenarios (p. ej. NGFS), stress y comparación entre carteras o mandatos con perfiles de riesgo climático distintos.",
+          "Seguimiento de las principales incidencias adversas (PAI) sobre posiciones reales de cartera, con métricas útiles para comité y gestión. Facilita identificar y mitigar impactos negativos en factores de sostenibilidad y cumplir obligaciones de transparencia desde el marcaje de producto hasta la recomendación al inversor institucional o retail.",
       },
       {
-        title: "Cartera y clima — PIA/PAI y reporting",
+        title: "Gestión de Riesgos Climáticos",
         body:
-          "Priorización de indicadores y cobertura; trazabilidad hasta GDC y cuadros de gestión, enlazando con lo publicado sin duplicar el paquete legal (Datos y regulación).",
-      },
-      {
-        title: "Cartera y clima — benchmarks e institucionales",
-        body:
-          "Comparación con índices y requisitos institucionales; visibilidad de exposición a actividades y a riesgos de transición en la cartera.",
+          "Integración de riesgos físicos y de transición en modelos de cartera y herramientas especializadas para cuantificar impactos. Colaboración con Climate X para análisis de riesgo climático integrable en el marco de riesgos financieros y operativos de la gestora.",
       },
     ],
   },

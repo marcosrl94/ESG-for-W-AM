@@ -4,19 +4,19 @@ import { ArrowRight } from "lucide-react";
 const HERO_COPY = {
   servicios: {
     eyebrow: "NFQ ADVISORY | ASSET MANAGEMENT",
-    title: "Sostenibilidad en gestoras,",
-    accent: "con reglas en datos y sistemas",
+    title: "Sostenibilidad en la gestión de activos:",
+    accent: "alinear ambición y dato",
     description:
-      "MiFID II/IDD (preferencias e idoneidad), registro y divulgación SFDR en el marco vigente (arts. 8/9, PAIs, periodic disclosure), fichas EET y lectura de la propuesta SFDR 2.0: implantación en maestros de datos, procesos y reporting de fondos y mandatos —con trazabilidad en sistemas, no en documentación aislada.",
+      "Desde la implementación de MiFID II/IDD (preferencias e idoneidad) y la clasificación según el marco SFDR (información de entidad, precontractual y periódica), hasta la futura SFDR 2.0, el reto es la trazabilidad en sistemas: ir más allá de un cumplimiento meramente documental y anclar el dato en la operativa de la gestora.",
     cta: "Ver capacidades en Asset Management",
     secondaryCta: "Ver experiencias representativas",
   },
   equipo: {
     eyebrow: "NFQ ADVISORY | ASSET MANAGEMENT",
-    title: "RI, producto y middle office",
-    accent: "en el mismo hilo de datos",
+    title: "ESG en la gestora",
+    accent: "De la normativa al dato operativo",
     description:
-      "Perfiles que integran registro y clasificación de producto (SFDR; marco vigente y preparación ante la evolución del marco normativo), datos de cartera, operaciones y TI: alineación entre compliance, producto y gestión en exclusiones, controles y entregables a distribución.",
+      "Especialistas en integrar criterios ESG en toda la cadena de valor de la gestora de activos. Equipos multidisciplinares que alinean cumplimiento, producto y gestión de carteras mediante un hilo único de datos. Desde la clasificación bajo SFDR y el diseño de políticas de exclusión hasta la implementación de controles y el reporting de sostenibilidad, la inversión sostenible se incorpora al gobierno, la estrategia y los procesos, no solo como requisito regulatorio.",
     cta: "Ver alcance y relevancia",
     secondaryCta: "Hablar con un experto",
   },

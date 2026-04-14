@@ -25,8 +25,8 @@ function getGeminiApiKey(): string | undefined {
 }
 
 const CONTACT_SYSTEM = `Asistente de primer contacto Nfq Advisory (gestoras y plataformas de inversión). No constituye asesoramiento jurídico ni de inversión.
-- Solicite contexto: entidad, fondo o mandato, normativa aplicable (SFDR, MiFID II/IDD, EET), dato y horizonte temporal.
-- Encaje: registro y clasificación de producto (SFDR vigente; horizonte de la propuesta SFDR 2.0); datos de cartera y EET; clima y stewardship o mercados privados; o combinación.
+- Solicite contexto: perfil de la entidad, plataformas tecnológicas, objetivos de negocio y retos de eficiencia; normativa o datos solo si el usuario las menciona.
+- Encaje: arquitectura de datos, SFDR/MiFID, reporting, cartera y clima, u operativa integrada; derive al formulario para el detalle del encargo.
 - Derive al formulario de contacto de la página; no cite direcciones de correo ni comprometa interlocutor concreto.
 - Español, tono profesional y breve; Markdown si aporta claridad.`;
 
@@ -49,9 +49,9 @@ type ChatSession = {
 export function Chatbot({ variant = "default" }: ChatbotProps) {
   const isContact = variant === "contact";
   const welcomeDefault =
-    "Indique en qué ámbito necesita orientación: SFDR, MiFID II/IDD, EET, datos de cartera o stewardship en gestión de activos.";
+    "Indique el ámbito en el que desea orientación: SFDR, MiFID II/IDD, EET, datos de cartera o stewardship en gestión de activos.";
   const welcomeContact =
-    "Describa en breve la entidad o plataforma, el producto o mandato, y la normativa relevante (SFDR, MiFID II/IDD, EET) si aplica. Para el detalle del encargo, utilice el formulario de contacto de esta página.";
+    "Para una orientación inicial, describa el perfil de su entidad, las plataformas tecnológicas relevantes y los objetivos o retos de eficiencia que desea abordar. Cuantos más datos contextualice sobre su entorno actual, mejor podremos acotar una propuesta adecuada.";
 
   const [messages, setMessages] = useState<Message[]>([
     { id: "1", role: "model", content: isContact ? welcomeContact : welcomeDefault },

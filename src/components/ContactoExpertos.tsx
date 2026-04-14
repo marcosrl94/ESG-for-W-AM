@@ -57,7 +57,8 @@ export function ContactoExpertos() {
         <header className="mb-10 max-w-3xl">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">Contacto con expertos</h1>
           <p className="text-lg text-slate-400 leading-relaxed">
-            Consultas sobre SFDR, MiFID II/IDD, EET o datos de cartera en entornos de gestión de activos. Utilice el formulario para un requerimiento completo o el asistente para una orientación previa.
+            Para reforzar la capacidad operativa o la arquitectura de datos de su gestora, puede contactar con nuestro
+            equipo y valorar soluciones que alineen la estrategia con los sistemas y los procesos de inversión.
           </p>
         </header>
 

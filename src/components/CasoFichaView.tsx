@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useState } from "react";
-import { ArrowLeft, Building2, CheckCircle2, Copy, Lightbulb, Link2, Target, BarChart, Images } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Copy, Lightbulb, Link2, Target, BarChart, Images } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
@@ -7,6 +7,7 @@ import type { CaseStudy } from "../data/featuredCaseStudies";
 import type { EnrichedCredential } from "../lib/credentialMeta";
 import { credentialFichaHref, featuredFichaHref, setCasosHash } from "../lib/casosHash";
 import { getCredentialFichaBody } from "../data/credentialFichaContent";
+import { sanitizeCredentialCopyForPublicDisplay } from "../lib/credentialPublicSanitize";
 import { FeaturedShowcasePreview } from "./FeaturedShowcasePreview";
 import { CredentialVisualPreview } from "./FichaVisualPreview";
 import { FeaturedCaseDeliverableGallery } from "./DeliverableInfographics";
@@ -50,7 +51,7 @@ export function CasoFichaView(props: CasoFichaViewProps) {
   if (props.variant === "featured") {
     const c = props.caseStudy;
     return (
-      <div className="min-h-[70vh] pb-16 animate-in fade-in duration-300">
+      <div className="min-h-[70vh] pb-16 animate-in fade-in duration-300 text-slate-100">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <Button
             type="button"
@@ -104,10 +105,6 @@ export function CasoFichaView(props: CasoFichaViewProps) {
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-2">
             {c.title}
           </h1>
-          <p className="text-lg text-amber-500/95 font-medium flex items-center gap-2">
-            <Building2 className="h-5 w-5 opacity-80" aria-hidden />
-            {c.client}
-          </p>
           <p className="mt-4 text-slate-400 max-w-3xl leading-relaxed">{c.summary}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {c.capabilities.map((cap) => (
@@ -198,7 +195,14 @@ export function CasoFichaView(props: CasoFichaViewProps) {
   }
 
   const k = props.credential;
-  const fichaBody = getCredentialFichaBody(k.slug);
+  const fichaRaw = getCredentialFichaBody(k.slug);
+  const fichaBody = fichaRaw
+    ? {
+        challenge: sanitizeCredentialCopyForPublicDisplay(fichaRaw.challenge),
+        approach: fichaRaw.approach.map((t) => sanitizeCredentialCopyForPublicDisplay(t)),
+        deliverables: fichaRaw.deliverables.map((t) => sanitizeCredentialCopyForPublicDisplay(t)),
+      }
+    : undefined;
   const hasDesafio = Boolean(fichaBody?.challenge?.trim());
   const hasEnfoque = (fichaBody?.approach?.length ?? 0) > 0;
   const hasEntregables = (fichaBody?.deliverables?.length ?? 0) > 0;
@@ -206,7 +210,7 @@ export function CasoFichaView(props: CasoFichaViewProps) {
     hasDesafio ? "desafio" : hasEnfoque ? "enfoque" : hasEntregables ? "entregables" : "preview";
 
   return (
-    <div className="min-h-[70vh] pb-16 animate-in fade-in duration-300">
+    <div className="min-h-[70vh] pb-16 animate-in fade-in duration-300 text-slate-100">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Button
           type="button"

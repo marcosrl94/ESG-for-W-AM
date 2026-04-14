@@ -87,19 +87,21 @@ function PillarOfferBody({ activeDomain }: { activeDomain: CasosDomainKey }) {
         <p className="mt-3 text-sm md:text-base text-slate-400 max-w-3xl leading-relaxed">{pillarCopy.lead}</p>
       </div>
 
-      <div className="rounded-xl border border-slate-700/80 bg-slate-900/55 p-4 sm:p-5 mb-8">
-        <div className="flex items-center gap-2 mb-3">
-          <Briefcase className="h-4 w-4 text-amber-500 shrink-0" aria-hidden />
-          <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-amber-500/90">
-            Casos de uso representativos
-          </span>
+      {pillarCopy.useCases.length > 0 ? (
+        <div className="rounded-xl border border-slate-700/80 bg-slate-900/55 p-4 sm:p-5 mb-8">
+          <div className="flex items-center gap-2 mb-3">
+            <Briefcase className="h-4 w-4 text-amber-500 shrink-0" aria-hidden />
+            <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-amber-500/90">
+              Casos de uso
+            </span>
+          </div>
+          <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed list-disc pl-5 marker:text-amber-500/70">
+            {pillarCopy.useCases.map((u) => (
+              <li key={u}>{u}</li>
+            ))}
+          </ul>
         </div>
-        <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed list-disc pl-5 marker:text-amber-500/70">
-          {pillarCopy.useCases.map((u) => (
-            <li key={u}>{u}</li>
-          ))}
-        </ul>
-      </div>
+      ) : null}
 
       <div className="mb-0">
         <h4 className="text-base font-semibold text-white mb-4">Capacidades en profundidad</h4>

@@ -1,5 +1,10 @@
 import type { CredentialEntry } from "../data/credentials";
 import {
+  type CredentialReutilizacion,
+  getCredentialReutilizacion,
+  isReferenciaClaveByFull,
+} from "../data/credentialPortfolio";
+import {
   buildCredentialListSummary,
   formatCredentialListFull,
   formatCredentialListTitle,
@@ -39,6 +44,8 @@ export type EnrichedCredential = CredentialEntry & {
   brief: string;
   displayTitle: string;
   displayFull: string;
+  reutilizacion: CredentialReutilizacion;
+  referenciaClave: boolean;
 };
 
 export function buildEnrichedCatalog(
@@ -51,7 +58,18 @@ export function buildEnrichedCatalog(
     const displayTitle = formatCredentialListTitle(c);
     const displayFull = formatCredentialListFull(c);
     const brief = buildCredentialListSummary(c, domain);
-    return { ...c, domain, slug: base, brief, displayTitle, displayFull };
+    const reutilizacion = getCredentialReutilizacion(c.full);
+    const referenciaClave = isReferenciaClaveByFull(c.full);
+    return {
+      ...c,
+      domain,
+      slug: base,
+      brief,
+      displayTitle,
+      displayFull,
+      reutilizacion,
+      referenciaClave,
+    };
   });
   const seen = new Map<string, number>();
   return withMeta.map((r) => {
