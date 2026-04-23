@@ -4,7 +4,7 @@
  */
 export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
   "Marcaje - Salesforce ESG KPI":
-    "KPIs ESG en Salesforce para seguimiento de producto, reporting a comité y trazabilidad frente a folleto y registro.",
+    "Desarrollo de un repositorio con el detalle de todas las operaciones ESG/KPI-Linked que existen en CIB.",
   "Marcaje - Sistema de marcaje ESG":
     "Motor de marcaje y clasificación de operaciones y posiciones en vehículos de inversión y mandatos.",
   "Marcaje - Panel validación ESG":
@@ -14,9 +14,9 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
   "Reporting - Stress Climático: REA, Validaciones & FLAGs":
     "REA, validaciones y respuesta a FLAGs del supervisor en el ejercicio de stress climático sobre exposiciones y cartera.",
   "Reporting - ESG Reporting (GRT)":
-    "Reporting ESG (GRT) para entidades financieras: consolidación y divulgación alineada con supervisión y fondos.",
+    "Acompañamiento en la actualización del sistema de integración de datos ESG a nivel granular.",
   "Reporting - MiFID & SFDR":
-    "Marco conjunto MiFID y SFDR: producto, PAIs, divulgación periódica y coherencia con herramientas de asesoramiento.",
+    "Integración de la información ESG en su Nuevo Maestro de Instrumentos (NMIP), para cumplimiento con MiFID y SFDR",
   "Frameworks - Políticas de Exclusión y producto sostenible":
     "Políticas de exclusión, clasificación de producto bajo SFDR vigente y guías de producto sostenible conectadas a datos de cartera y evidencias para CNMV.",
   "Frameworks - Inversión Guía Sostenible":
@@ -35,18 +35,20 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
     "Preparación de fichas EET (SFDR) coherentes con datos de producto, precontractual y canal de distribución.",
   "Marcaje - Integración Informacional + Objetivos inversión sostenible":
     "Integración de datos y objetivos de inversión sostenible: suitability, matching producto–cliente y registro MiFID.",
+  "Marcaje - Integración Informacional":
+    "Diseño de cuadros de mando e integración de métricas ESG en la operativa diaria de las fábricas de inversión.",
+  "Marcaje - Objetivos inversión sostenible":
+    "Propuesta de objetivos ambiciosos para los próximos tres años, teniendo en cuenta el mercado, la normativa y la estrategia del grupo.",
   "Marcaje - SFCSaaS":
     "Herramienta SFCS (SaaS) para clasificación de fondos, evidencias y reporting operativo en gestión de activos.",
-  "Marcaje - Proyecto sectorial de ratings ESG":
-    "Ratings ESG sectoriales para criterios de selección, benchmark y reporting de cartera temática.",
   "Reporting - Implementación MiFID ESG":
     "Implementación MiFID en dimensión ESG: preferencias, idoneidad y trazabilidad en herramientas de asesoramiento.",
   "Reporting - Adaptación a la normativa de sostenible (Luxemburgo y Portugal)":
     "Adaptación a normativa de sostenibilidad en Luxemburgo y Portugal para gestoras, registro y distribución transfronteriza.",
   "Net Zero - Motor de emisiones":
-    "Motor de emisiones financiadas (PCAF u homologable) para intensidades por posición, cartera y reporting a comité.",
+    "Creación de un motor de cálculo centralizado para las emisiones financiadas, asegurando la homogeneización y trazabilidad del cálculo.",
   "Net Zero - Proyecto sectorial de descarbonización":
-    "Descarbonización sectorial de cartera: sendas, escenarios y KPIs alineados con mandato y política de inversión.",
+    "Diseño de un plan de transición que gestione riesgos climáticos, manteniendo la estabilidad financiera.",
   "Net Zero - Proyecto sectorial de Huella":
     "Huella de carbono a nivel de cartera y emisor para vehículos de inversión y reporting climático.",
   "Net Zero - Acompañamiento One off fit for 55 (EBA)":
@@ -54,13 +56,13 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
   "Net Zero - Revisión Ejercicio Descarbonización":
     "Revisión del ejercicio de descarbonización de cartera: consistencia entre riesgo, objetivos y divulgación.",
   "Net Zero - Cálculo de HdC y objetivos de descarbonización":
-    "Huella de carbono financiada (HdC) y objetivos de descarbonización por vehículo, mandato y benchmark.",
+    "Huella de carbono financiadas y objetivos de descarbonización para los sectores prioritarios tras la firma de la NZBA.",
   "Net Zero - Descarbonización y Data":
     "Descarbonización y gobierno del dato en plataformas de inversión: linaje desde fuente hasta vista de cartera.",
   "Net Zero - Riesgo ambiental y descarbonización":
-    "Riesgo ambiental integrado en estrategia de cartera y descarbonización en gestión de activos.",
+    "Integración de criterios ambientales en la selección de activos, en consonancia con PBAF, TNFD/LEAP e IWAF.",
   "Net Zero - Objetivos de descarbonización":
-    "Objetivos de descarbonización por fondo o mandato institucional y seguimiento frente a benchmark y política.",
+    "Diseño de sendas de descarbonización sectoriales, monitorizando el grado de alineamiento de los activos en cartera con los escenarios climáticos globales y los compromisos de la entidad.",
   "Net Zero - Sendas de Descarbonización":
     "Sendas de descarbonización y escenarios (p. ej. NGFS) para proyección de cartera y reporting a inversores.",
   "Reporting - Alineamiento con la EAA":
@@ -74,7 +76,7 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
   "Reporting - Taxonomía":
     "Divulgación y alineamiento con la taxonomía UE en producto, cartera y memorias.",
   "Reporting - Alineamiento con la Taxonomía":
-    "Alineamiento operativo con la taxonomía en clasificación de activos, cartera y reporting regulatorio.",
+    "Alineamiento de las actividades elegibles de una compañía para la divulgación de su EINF.",
   "Reporting - Reporting Índices ESG":
     "Reporting para índices y benchmarks ESG: composición, exclusiones y métricas para gestoras y depositaría.",
   "Reporting - Assessment & Benchmarking":
@@ -82,23 +84,23 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
   "Reporting - Riesgo climático: stress test":
     "Stress test climático en cartera: escenarios, modelos y salidas para riesgo y divulgación.",
   "ESG Data - Climate Risk Programme — WS5 Data and MI":
-    "Climate Risk Programme (WS5): datos e información de gestión integrados en plataformas de inversión y reporting.",
+    "Gestión de riesgos financieros climáticos: infraestructura de datos y métricas alineada con directrices UK/UE (incl. PRA) y pilares del Grupo.",
   "Climate Risk Management - Climate Risk Programme — WS4 Compliance & Legal":
-    "Climate Risk Programme (WS4): cumplimiento y legal en entregables de riesgo climático para cartera y supervisor.",
+    "Actualización e implementación del SLB Compliance Framework incorporando riesgo climático (incl. Legal Risk) y formación ESG en Conduct Risk anual.",
   "Climate Risk Management - PACTA":
-    "PACTA: alineación sectorial de cartera de inversión con escenarios de transición y reporting.",
+    "Motor de KPIs a nivel cliente y cartera para medir alineamiento climático con escenarios Net Zero 2050 y contribución por cliente al desempeño agregado.",
   "ESG Data - Inteligencia Artificial Generativa":
-    "IA generativa para datos y documentación ESG en producto, folletos y respuesta a distribución o supervisor.",
+    "Obtención y extracción automatizada de información ESG de clientes desde fuentes públicas (SBTi, TPI, memorias) para consumo transversal en el banco.",
   "Climate Risk Management - Sistema Integrado Riesgos Climáticos (CRIS)":
-    "CRIS: riesgo climático integrado en carteras de inversión y crédito; metodología, parametría y explotación (p. ej. Aladdin Foresight).",
+    "Implementación de Aladdin Foresight (BlackRock) para cuantificar riesgo climático de transición en carteras de inversión y crédito con valoraciones y parámetros ajustados al clima.",
   "Portfolio Alignment - What-if Scenario Analysis (PA WIF)":
-    "What-if de cartera (portfolio alignment): escenarios y composición alineados con mandato y política de inversión.",
+    "Calculadora para medir el impacto marginal de nuevas operaciones en portfolio alignment (PACTA), con simulaciones para revisión en comités locales y globales.",
   "Climate Risk Integration - TRi HTR & Generic":
-    "Riesgo de transición (TRi) y metodología HTR en activos de renta variable y cartera.",
+    "Evaluación de riesgo de transición para clasificar contrapartes por exposición y preparación, normalizar resultados e identificar outliers y oportunidades por compañía.",
   "Climate Risk Integration - Analytics | C&E Risks":
-    "Analítica de riesgos climáticos y de carbono (C&E) para posiciones, cartera y límites internos.",
+    "Integración de riesgo climático (transición y físico) en gestión de riesgos y su impacto en riesgos financieros (crédito, mercado, operacional), provisiones y capital.",
   "ESG Data - Repositorio ESG Cliente (Toolkit)":
-    "Repositorio ESG de clientes (toolkit) para datos maestros, documentación y reporting en gestión de activos.",
+    "Herramienta centralizada para visualizar y gestionar datos ESG de clientes, con modelo global y calidad del dato para análisis de activos y métricas de cartera.",
   "Marcaje - Clasificador de operaciones":
     "Clasificador automático de operaciones sostenibles para flujo operativo, cartera y cumplimiento.",
   "Climate Risk Management - Solución de parametría — WATER":
@@ -110,15 +112,15 @@ export const AM_CATALOG_BRIEF_BY_FULL: Record<string, string> = {
   "Marcaje - Marcaje y estrategia de selección":
     "Marcaje y estrategia de selección de valores y emisores en línea con política de inversión y SFDR.",
   "Reporting - Alineamiento con TCFD":
-    "Alineamiento con TCFD en divulgación de fondos y gestión de activos: métricas y narrativa para inversores.",
+    "Alineamiento ambiental de infraestructuras con TCFD y Principios de Ecuador, validando la debida diligencia y resiliencia climática de inversiones especializadas.",
   "Climate Risk Management - Riesgos ambientales":
     "Riesgos ambientales en cartera y gestión de activos: integración en análisis y reporting.",
   "Net Zero - ALQUID Net Zero":
-    "Alquid NetZero: intensidades y emisiones por ISIN y cartera, linaje y reporting climático sin cierres manuales paralelos.",
+    "Solución Nfq que integra huella financiada y proyección de balance: cálculo PCAF flexible, escenarios climáticos y portfolio alignment en un mismo marco.",
   "ESG Data - GDO - ESG Assessment":
-    "Cuestionarios y taxonomía ESG por contraparte para captura estructurada de datos y calidad de información.",
+    "Cuestionarios a contrapartes e integración de datos externos para evaluar desempeño ESG de participadas e integrarlo en admisión, negocio y reporting.",
   "ESG Data - GDO - Asset Repository":
-    "Repositorio centralizado de información ESG a nivel activo para consumo en riesgo, cartera y reporting.",
+    "Repositorio centralizado de información ESG a nivel activo para consumo transversal (riesgo físico, portfolio alignment, stress test y reporting).",
   "Marcaje - Helena VDC: sostenibilidad dentro de la plataforma":
-    "Sostenibilidad embebida en plataforma de inversión: mismo hilo que posición, producto y reporting.",
+    "Industrialización en Helena (BBVA AM) del cálculo de métricas ESG/Net Zero para todas las carteras y despliegue en VDC/AWS, con evolución funcional y exportación a geografías.",
 };

@@ -515,7 +515,7 @@ export function CaseDeliverableGallery({
   const seed = hashSeed(slug);
   const keys = getGraphicsForLens(lens);
   const rotate = (seed >> 3) % keys.length;
-  const ordered = [...keys.slice(rotate), ...keys.slice(0, rotate)].slice(0, 4);
+  const ordered = [...keys.slice(rotate), ...keys.slice(0, rotate)].slice(0, 2);
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -528,7 +528,7 @@ export function CaseDeliverableGallery({
               className="overflow-hidden rounded-xl border border-slate-600/90 bg-slate-900/50 shadow-lg shadow-black/15 ring-1 ring-white/5"
             >
               <figcaption className="border-b border-slate-700/80 bg-slate-800/90 px-3 py-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-500/90">Entregable</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-500/90">Preview</span>
                 <p className="text-xs text-slate-300 mt-0.5 leading-snug">{caption}</p>
               </figcaption>
               <div className="p-2 sm:p-3">{renderGraphic(key, seed + i * 9973)}</div>

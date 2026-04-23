@@ -1,5 +1,6 @@
 import type { CredentialEntry } from "../data/credentials";
 import { AM_CATALOG_BRIEF_BY_FULL } from "./amCatalogBriefs";
+import { getCredentialExcelFicha } from "../data/credentialExcelFicha";
 
 /** Corregidos errores del extracto PDF y títulos poco claros; las claves son `full` canónicos del catálogo. */
 const FULL_DISPLAY_TITLE: Record<string, string> = {
@@ -121,10 +122,63 @@ export function buildCredentialListSummary(
   c: CredentialEntry,
   _domain: string
 ): string {
+  const normalizeInline = (s: string) => s.replace(/\s+/g, " ").trim();
+  const summarizeChallenge = (raw: string): string => {
+    let s = normalizeInline(raw);
+    if (!s) return "";
+
+    // Quitar arranques “futuros” típicos para que suene a realizado.
+    s = s
+      .replace(/^(el|la)\s+(objetivo|proyecto)\s+(es|consiste en)\s+/i, "")
+      .replace(/^se\s+(busca|requiere)\s+/i, "")
+      .replace(/^desarrollar\s+/i, "Desarrollo ")
+      .replace(/^crear\s+/i, "Creación ")
+      .replace(/^definir\s+/i, "Definición ")
+      .replace(/^implementar\s+/i, "Implementación ")
+      .replace(/^acompañar\s+/i, "Acompañamiento ");
+
+    // Primera frase como base (sin “cortar” a mitad: si es larga, se re-resume).
+    const firstSentence = (() => {
+      const idx = s.indexOf(".");
+      if (idx > 0) return s.slice(0, idx + 1);
+      return s;
+    })();
+    s = normalizeInline(firstSentence).replace(/[.]+$/g, ".").trim();
+
+    // Compactación adicional para asegurar una sola línea sin truncado en UI.
+    const maxChars = 120;
+    if (s.length <= maxChars) return s;
+
+    // Reducir relleno frecuente.
+    s = s
+      .replace(/\bprincipal(es)?\b/gi, "")
+      .replace(/\bademás\b/gi, "")
+      .replace(/\bes por ello que\b/gi, "")
+      .replace(/\bde forma\b/gi, "")
+      .replace(/\bde manera\b/gi, "")
+      .replace(/\s+,/g, ",")
+      .replace(/\s+/g, " ")
+      .trim();
+    s = s.endsWith(".") ? s : `${s}.`;
+    if (s.length <= maxChars) return s;
+
+    // Último recurso: frase nominal corta por palabras (sin puntos suspensivos).
+    const words = s.replace(/\.$/, "").split(" ").filter(Boolean);
+    const keep = Math.min(words.length, 16);
+    const short = words.slice(0, keep).join(" ").trim();
+    return short.endsWith(".") ? short : `${short}.`;
+  };
+
+  // Priorizar el "Desafío" si existe en la fuente Excel (una línea, breve).
   const amBrief = AM_CATALOG_BRIEF_BY_FULL[c.full];
-  if (amBrief) return amBrief;
-  if (c.listSummary) return c.listSummary;
+  if (amBrief) return normalizeInline(amBrief);
+  if (c.listSummary) return normalizeInline(c.listSummary);
+  const excelFicha = getCredentialExcelFicha(c.project);
+  if (excelFicha?.challenge?.trim()) {
+    const s = summarizeChallenge(excelFicha.challenge);
+    if (s) return s;
+  }
   const displayTitle = formatCredentialListTitle(c);
   const hook = lensAmCatalogHook(c.lens);
-  return `${displayTitle}. ${hook}.`;
+  return normalizeInline(`${displayTitle}. ${hook}.`);
 }

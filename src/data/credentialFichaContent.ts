@@ -349,6 +349,34 @@ export const CREDENTIAL_FICHA_BY_SLUG: Record<string, CredentialFichaBody> = (
       "Realización de las EETs actualizadas con todos los productos de la gestora"
     ]
   },
+  "marcaje-integracion-informacional": {
+    "challenge": "Tras la definición del Marco de inversión sostenible, la Política de exclusiones, la búsqueda de proveedores y la integración en sistemas de los datos ASG, surgen las siguientes necesidades: capacitar a las fábricas de inversión para la explotación de esta información, a través de Cuadros de mando/Dashboards e integración de métricas en su operativa diaria. Además, trabajar con otras áreas del banco (financiación sostenible, riesgos climáticos y net zero) para la integración de métricas ASG en su operativa.",
+    "approach": [
+      "Desarrollo funcional Cuadros de mando/Dashboards para la visualización de información ESG (inversión, financiación y Net Zero).",
+      "Desarrollo de una herramienta ex-ante para la estructuración de carteras para cliente alineadas con su perfil de riesgo y sus preferencias ESG.",
+      "Definición de controles para validar el cumplimiento del Marco de Inversión, tras la integración de información ASG en la ESG Master.",
+      "Levantamiento de las funcionalidades y métricas de las herramientas involucradas, especialmente el Informacional y Puzzle y entendimiento de las necesidades de las áreas de negocio para la definición de métricas ASG a incluir en Informacional, que respondan a los requerimientos de negocio y obligaciones de la entidad.",
+      "Definición de requerimientos funcionales para la integración métricas definidas. Definición de controles para validar su correcto funcionamiento."
+    ],
+    "deliverables": [
+      "Listado de métricas ESG, requerimientos funcionales para su integración.",
+      "Diseño funcional y acompañamiento técnico para el desarrollo de dashboards/cuadros de mando ESG.",
+      "Herramienta ex-ante para la estructuración de carteras según perfil ESG y de riesgo del cliente.",
+      "Diseño y definición funcional de controles de los Marcos."
+    ]
+  },
+  "marcaje-objetivos-inversion-sostenible": {
+    "challenge": "Tras la definición del Marco de inversión sostenible, la Política de exclusiones, la búsqueda de proveedores y la integración en sistemas de los datos ASG, surgen la necesidad de  actualizar sus objetivos de inversión sostenible, etc; además de trabajar con otras áreas del banco (financiación sostenible, riesgos climáticos y net zero) para la integración de métricas ASG en el sistema.",
+    "approach": [
+      "Soporte y acompañamiento a las fábricas de inversión en la adopción efectiva del modelo implantado, mediante formación sobre el uso de datos ASG en las decisiones de inversión.",
+      "Análisis de cartera de inversión en materia de sostenibilidad y definición de objetivos ESG de producto.",
+      "Definición del procedimiento de políticas de exclusión para las fábricas de inversión."
+    ],
+    "deliverables": [
+      "Formaciones a fábricas de inversión, preparación del procedimiento de exclusiones",
+      "Actualización del análisis de las carteras. Además, fijación de objetivos de inversión sostenible a 3 años y anuales"
+    ]
+  },
   "marcaje-integracion-informacional-objetivos-inversion-sostenible": {
     "challenge": "T ras la definición del Marco de inversión sostenible, la Política de exclusiones, la búsqueda de proveedores y la integración en sistemas de los datos ASG, surgen las siguientes necesidades: capacitar a las fábricas de inversión sobre el uso de esta información, actualizar sus objetivos de inversión sostenible, etc; además de trabajar con otras áreas del banco (financiación sostenible, riesgos climáticos y net zero) para la integración de métricas ASG en el sistema.",
     "approach": [

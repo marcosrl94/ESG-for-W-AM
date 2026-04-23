@@ -11,9 +11,9 @@ import { Send } from "lucide-react";
 const MAILTO_RECIPIENTS = "martin.sanz@nfq.es,marcos.rodriguez@nfq.es";
 
 const AREAS = [
-  { value: "operating-model", label: "Modelo y producto y registro SFDR (marco vigente; Anexo II)" },
-  { value: "datos-reporting", label: "Datos y regulación: cartera, PAIs, EET y MiFID II/IDD" },
-  { value: "stewardship-private", label: "Cartera y clima: stewardship, voto y private markets ESG" },
+  { value: "operating-model", label: "Modelo y producto" },
+  { value: "datos-reporting", label: "Datos y regulación" },
+  { value: "stewardship-private", label: "Cartera y clima" },
   { value: "varias", label: "Varias áreas / priorización pendiente" },
 ] as const;
 
@@ -68,7 +68,7 @@ export function ContactoExpertos() {
               <CardHeader className="border-b border-slate-700">
                 <CardTitle className="text-xl text-white">Solicitud de contacto</CardTitle>
                 <CardDescription className="text-slate-400">
-                  El envío abre su cliente de correo con el mensaje estructurado para el equipo.
+                  El envío genera un correo con el mensaje estructurado para el equipo.
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-6">
@@ -156,7 +156,7 @@ export function ContactoExpertos() {
                       rows={5}
                       value={mensaje}
                       onChange={(e) => setMensaje(e.target.value)}
-                      placeholder="Contexto, plazos, regulación aplicable, tamaño de cartera o corporativo, etc."
+                      placeholder="Contexto, plazos, regulación aplicable, etc"
                       className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 min-h-32"
                     />
                   </div>

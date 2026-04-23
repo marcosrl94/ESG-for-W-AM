@@ -9,11 +9,6 @@ import {
   CLIENTES_CORPORATIVOS_SHOWCASE,
   CLIENT_PRESENCE_TAGLINE,
 } from "../data/credentials";
-import {
-  FEATURED_HERO_CASE_STUDIES,
-  FEATURED_SUPPORTING_CASE_STUDIES,
-  getFeaturedCaseById,
-} from "../data/featuredCaseStudies";
 import { CasoFichaView } from "./CasoFichaView";
 import {
   buildEnrichedCatalog,
@@ -23,7 +18,6 @@ import { getReutilizacionBadgeLabel } from "../data/credentialPortfolio";
 import {
   parseCasosHash,
   credentialFichaHref,
-  featuredFichaHref,
   setCasosHash,
   type CasosHash,
 } from "../lib/casosHash";
@@ -42,10 +36,14 @@ import {
   FileText,
   Landmark,
 } from "lucide-react";
-import { FeaturedShowcasePreview } from "./FeaturedShowcasePreview";
 import { PillarDomainTabs } from "./PillarOffer";
 import type { CasosDomainKey } from "../data/casosDomainPillars";
 import { cn } from "@/lib/utils";
+import { consumePendingCatalogScrollRestore, setPendingCatalogScrollRestore } from "../lib/catalogScrollRestore";
+import { CredentialVisualPreview } from "./FichaVisualPreview";
+import { getCredentialExcelFicha } from "../data/credentialExcelFicha";
+import { getDomainBadgeClasses } from "../lib/domainColors";
+import { getFeaturedCaseById } from "../data/featuredCaseStudies";
 
 type TrackRecordStat = {
   value: string;
@@ -54,26 +52,114 @@ type TrackRecordStat = {
   Icon: LucideIcon;
 };
 
-const MANDATOS_EN_EJECUCION = "25+";
+const STANDARD_SHOWCASE_ORDER = [
+  "Helena VDC: sostenibilidad dentro de la plataforma",
+  "Políticas de Exclusión y Marco de Inversión Sostenible",
+  "Implementación MiFID ESG",
+  "Definición de objetivos de inversión sostenible",
+  "ALQUID Net Zero",
+  "Sistema Integrado Riesgos Climáticos (CRIS)",
+  "Gestión integral de riesgos climáticos (Analytics I C&E Risks)",
+] as const;
+
+function sortStandardShowcase<T extends { displayTitle: string }>(items: T[]): T[] {
+  const orderIndex = new Map<string, number>(STANDARD_SHOWCASE_ORDER.map((t, i) => [t, i]));
+  return [...items].sort((a, b) => {
+    const ai = orderIndex.get(a.displayTitle) ?? Number.POSITIVE_INFINITY;
+    const bi = orderIndex.get(b.displayTitle) ?? Number.POSITIVE_INFINITY;
+    if (ai !== bi) return ai - bi;
+    return a.displayTitle.localeCompare(b.displayTitle, "es");
+  });
+}
+
+const LARGE_PRESENCE_LOGOS = new Set<string>([]);
+
+function isLargePresenceLogo(name: string): boolean {
+  return LARGE_PRESENCE_LOGOS.has(name);
+}
+
+function isCroppedPresenceLogo(name: string): boolean {
+  return name === "March AM";
+}
+
+function isZoomedPresenceLogo(name: string): boolean {
+  return name === "March Vida";
+}
+
+function isZoomedInPresenceLogo(name: string): boolean {
+  return name === "Santander";
+}
+
+function isCompactPresenceLogo(name: string): boolean {
+  return (
+    name === "Allfunds" ||
+    name === "CACEIS Investor Services" ||
+    name === "Ibercaja"
+  );
+}
+
+function isZoomedOutPresenceLogo(name: string): boolean {
+  return (
+    name === "Ibercaja" ||
+    name === "CACEIS Investor Services" ||
+    name === "Allfunds"
+  );
+}
+
+function isSlightZoomOutPresenceLogo(name: string): boolean {
+  return name === "Santalucía" || name === "Cajamar";
+}
+
+function isStrongZoomOutPresenceLogo(name: string): boolean {
+  return false;
+}
+
+function getPresenceLogoScaleClass(name: string): string | null {
+  if (isCroppedPresenceLogo(name)) return "scale-125";
+  if (isZoomedPresenceLogo(name)) return "scale-115";
+  if (name === "Santander") return "scale-155";
+  if (name === "Bankinter") return "scale-75";
+  if (isCompactPresenceLogo(name)) return "scale-85";
+  if (isSlightZoomOutPresenceLogo(name)) return "scale-95";
+  if (isStrongZoomOutPresenceLogo(name)) return "scale-85";
+  if (isZoomedOutPresenceLogo(name)) return "scale-80";
+  return null;
+}
+
+function formatCount(n: number): string {
+  return String(n);
+}
+
+function withBaseUrl(assetPath: string): string {
+  if (!assetPath) return assetPath;
+  if (/^(https?:)?\/\//i.test(assetPath) || assetPath.startsWith("data:")) return assetPath;
+  if (assetPath.startsWith("/")) return `${import.meta.env.BASE_URL}${assetPath.slice(1)}`;
+  return assetPath;
+}
+
+function getCredentialKeywordLabel(project: string, fallbackLens: string): string {
+  const keyword = getCredentialExcelFicha(project)?.keyword?.trim();
+  return keyword ? keyword : fallbackLens;
+}
 
 function getTrackRecordStats(enEjecucion: string, referenciasVistaEstandar: number): TrackRecordStat[] {
   return [
     {
-      value: String(referenciasVistaEstandar),
-      label: "Referencias (vista estándar)",
-      hint: "Núcleo AM y transversales; excluye la categoría «Otras referencias»",
+      value: "35",
+      label: "Iniciativas vinculadas",
+      hint: "Credenciales aplicables a la gestión de activos",
       Icon: FolderKanban,
     },
     {
       value: enEjecucion,
       label: "En ejecución",
-      hint: "Mandatos activos en cartera de proyecto",
+      hint: "Proyectos activos en el momento",
       Icon: Activity,
     },
     {
-      value: "50+",
-      label: "Capacidad por iniciativa",
-      hint: "Consultoría, datos, negocio y PMO",
+      value: "20+",
+      label: "Entidades",
+      hint: "Gestoras, depositarias, plataformas de inversión, bancos, aseguradoras",
       Icon: Users,
     },
   ];
@@ -114,26 +200,31 @@ function getUnifiedCasosSectionCopy(domain: CasosDomainKey): { eyebrow: string; 
         title: "Profundidad y mandatos representativos",
         body:
           filterHint +
-          "Arriba, profundidad operativa (ALQUID, CRIS, MiFID ESG); debajo, mandatos representativos —p. ej. plataforma de inversión institucional, gobierno de producto, cumplimiento (SFDR, MiFID II/IDD, EET) y reporting de cartera (PIA/PAI). Las fichas enlazan con el catálogo.",
+          "Distinguimos aquellas inciativas en curso actualmente y el subbloque temático. Dentro de la ficha interactiva, se especifica el tipo de entidad con la que se ha trabajado, el desafío del proyecto y el enfoque y entragables.",
       };
   }
 }
 
 export function CasosDeExito() {
   const [hashRoute, setHashRoute] = useState(parseCasosHash);
-  const [activeDomain, setActiveDomain] = useState<CasosDomainKey>("Todos");
-  /** Filtro del listado de credenciales: independiente de las pestañas de casos destacados. */
+  /** Filtro del listado de credenciales. La vista estándar no se filtra por ámbito. */
   const [catalogDomain, setCatalogDomain] = useState<CasosDomainKey>("Todos");
   const [credentialQuery, setCredentialQuery] = useState("");
+  const [pendingRestore, setPendingRestore] = useState(() => consumePendingCatalogScrollRestore());
 
   const enrichedCatalogFull = useMemo(
     () => buildEnrichedCatalog(CREDENTIAL_CATALOG),
     []
   );
 
-  const enrichedCatalogDefaultView = useMemo(
-    () => enrichedCatalogFull.filter((c) => c.reutilizacion !== "anclajeEntidad"),
+  const standardCredentials = useMemo(
+    () => enrichedCatalogFull.filter((c) => c.vistaEstandar),
     [enrichedCatalogFull]
+  );
+
+  const standardForActiveDomain = useMemo(
+    () => sortStandardShowcase(standardCredentials),
+    [standardCredentials]
   );
 
   useEffect(() => {
@@ -162,19 +253,28 @@ export function CasosDeExito() {
     return hashRoute;
   }, [hashRoute, enrichedCatalogFull]);
 
-  const filteredHero = useMemo(() => {
-    if (activeDomain === "Todos") return FEATURED_HERO_CASE_STUDIES;
-    return FEATURED_HERO_CASE_STUDIES.filter((c) => c.domain === activeDomain);
-  }, [activeDomain]);
+  useLayoutEffect(() => {
+    if (effectiveHashRoute.kind !== "none") return;
+    if (!pendingRestore) return;
 
-  const filteredSupporting = useMemo(() => {
-    if (activeDomain === "Todos") return FEATURED_SUPPORTING_CASE_STUDIES;
-    return FEATURED_SUPPORTING_CASE_STUDIES.filter((c) => c.domain === activeDomain);
-  }, [activeDomain]);
+    const restore = pendingRestore;
+    setPendingRestore(null);
+
+    requestAnimationFrame(() => {
+      if (restore.slug) {
+        const el = document.getElementById(`cred-${restore.slug}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "auto", block: "start" });
+          return;
+        }
+      }
+      window.scrollTo({ top: Math.max(0, restore.top), left: 0, behavior: "auto" });
+    });
+  }, [effectiveHashRoute.kind, pendingRestore]);
 
   const filteredCredentials = useMemo(() => {
     const q = credentialQuery.trim().toLowerCase();
-    return enrichedCatalogDefaultView.filter((c) => {
+    return enrichedCatalogFull.filter((c) => {
       if (catalogDomain !== "Todos" && c.domain !== catalogDomain) return false;
       if (!q) return true;
       const reuseLabel = getReutilizacionBadgeLabel(c.reutilizacion).toLowerCase();
@@ -185,39 +285,33 @@ export function CasosDeExito() {
         c.displayFull.toLowerCase().includes(q) ||
         c.lens.toLowerCase().includes(q) ||
         c.domain.toLowerCase().includes(q) ||
+        c.project.toLowerCase().includes(q) ||
+        c.tipologiaCliente.toLowerCase().includes(q) ||
         c.reutilizacion.toLowerCase().includes(q) ||
         reuseLabel.includes(q) ||
         (c.referenciaClave && (q.includes("clave") || q.includes("referencia")))
       );
     });
-  }, [enrichedCatalogDefaultView, credentialQuery, catalogDomain]);
+  }, [enrichedCatalogFull, credentialQuery, catalogDomain]);
 
-  const heroFlagship = useMemo(
-    () => filteredHero.filter((c) => c.heroFlagship),
-    [filteredHero]
+  const inProgressCount = useMemo(
+    () => enrichedCatalogFull.reduce((acc, c) => acc + (c.enCurso ? 1 : 0), 0),
+    [enrichedCatalogFull]
   );
-  const heroRest = useMemo(() => filteredHero.filter((c) => !c.heroFlagship), [filteredHero]);
-
-  const trackStats = getTrackRecordStats(MANDATOS_EN_EJECUCION, enrichedCatalogDefaultView.length);
-  const casosSectionCopy = getUnifiedCasosSectionCopy(activeDomain);
-
-  if (effectiveHashRoute.kind === "featured") {
-    const cs = getFeaturedCaseById(effectiveHashRoute.id)!;
-    return (
-      <section className="py-16 bg-slate-900 text-slate-100 min-h-screen">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <CasoFichaView key={`d-${effectiveHashRoute.id}`} variant="featured" caseStudy={cs} />
-        </div>
-      </section>
-    );
-  }
+  const trackStats = getTrackRecordStats(formatCount(inProgressCount), standardCredentials.length);
+  const casosSectionCopy = getUnifiedCasosSectionCopy("Todos");
 
   if (effectiveHashRoute.kind === "cred") {
     const cr = findCredentialBySlug(enrichedCatalogFull, effectiveHashRoute.slug)!;
     return (
       <section className="py-16 bg-slate-900 text-slate-100 min-h-screen">
         <div className="container mx-auto px-4 max-w-6xl">
-          <CasoFichaView key={`c-${effectiveHashRoute.slug}`} variant="credential" credential={cr} />
+          <CasoFichaView
+            key={`c-${effectiveHashRoute.slug}`}
+            variant="credential"
+            credential={cr}
+            backToPillar={effectiveHashRoute.backToPillar}
+          />
         </div>
       </section>
     );
@@ -269,11 +363,32 @@ export function CasosDeExito() {
             {ENTIDADES_FINANCIERAS_SHOWCASE.map(({ name, logoSrc }) => (
               <div
                 key={name}
-                className="flex min-h-[3.5rem] min-w-[9.5rem] max-w-[15rem] flex-1 basis-[calc(50%-0.375rem)] sm:basis-auto flex-col items-center justify-center gap-2 rounded-xl border border-slate-600/90 bg-slate-800/50 px-3 py-3 text-center"
+                className="flex min-h-[3.5rem] min-w-[9.5rem] max-w-[15rem] flex-1 basis-[calc(50%-0.375rem)] sm:basis-auto flex-col items-center justify-start gap-2 rounded-xl border border-slate-600/90 bg-slate-800/50 px-3 py-3 text-center"
               >
                 {logoSrc ? (
-                  <div className="flex h-10 w-full max-w-[12rem] items-center justify-center rounded-lg bg-white px-2 py-1.5 shadow-sm">
-                    <img src={logoSrc} alt={name} className="max-h-7 w-full object-contain object-center" />
+                  <div
+                    className={cn(
+                      "flex w-full max-w-[12rem] items-center justify-center rounded-lg bg-white shadow-sm",
+                      isLargePresenceLogo(name) ? "h-14 px-2 py-0.5" : "h-10 px-2 py-1.5",
+                      (isCroppedPresenceLogo(name) ||
+                        isZoomedPresenceLogo(name) ||
+                        isZoomedInPresenceLogo(name)) &&
+                        "overflow-hidden"
+                    )}
+                  >
+                    <img
+                      src={withBaseUrl(logoSrc)}
+                      alt={name}
+                      className={cn(
+                        "object-contain object-center",
+                        isLargePresenceLogo(name)
+                          ? "h-full w-auto max-w-[11.5rem]"
+                          : isCompactPresenceLogo(name)
+                            ? "max-h-6 w-full"
+                            : "max-h-7 w-full",
+                        getPresenceLogoScaleClass(name)
+                      )}
+                    />
                   </div>
                 ) : (
                   <div className="flex h-9 w-full max-w-[12rem] items-center justify-center rounded-lg bg-slate-900/70 text-amber-500/90">
@@ -286,48 +401,7 @@ export function CasosDeExito() {
               </div>
             ))}
           </div>
-          <div className="mt-10 pt-10 border-t border-slate-700/80">
-            <p className="text-center text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-500 mb-5">
-              Private markets y vehículos
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 md:gap-4">
-              {CLIENTES_CORPORATIVOS_SHOWCASE.map(({ name, logoSrc }) => {
-                const CorpIcon =
-                  name.includes("Private") || name.includes("equity") || name.includes("Fondos") || name.includes("gestoras")
-                    ? Briefcase
-                    : name.includes("industrial") || name.includes("utilities")
-                      ? Factory
-                      : Building2;
-                return (
-                  <div
-                    key={name}
-                    className="flex min-h-[3.5rem] min-w-[9.5rem] max-w-[15rem] flex-1 basis-[calc(50%-0.375rem)] sm:basis-auto flex-col items-center justify-center gap-2 rounded-xl border border-slate-600/90 bg-slate-800/40 px-3 py-3 text-center"
-                  >
-                    {logoSrc ? (
-                      <div className="flex h-10 w-full max-w-[12rem] items-center justify-center rounded-lg bg-white px-2 py-1.5 shadow-sm">
-                        <img src={logoSrc} alt={name} className="max-h-7 w-full object-contain object-center" />
-                      </div>
-                    ) : (
-                      <div className="flex h-9 w-full max-w-[12rem] items-center justify-center rounded-lg bg-slate-900/70 text-amber-500/90">
-                        <CorpIcon className="h-5 w-5" aria-hidden />
-                      </div>
-                    )}
-                    <span className="text-[0.65rem] sm:text-[0.7rem] font-semibold text-slate-300 leading-tight px-1">
-                      {name}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
-
-        <PillarDomainTabs
-          value={activeDomain}
-          onChange={setActiveDomain}
-          ariaLabel="Ámbito de casos, referencias y catálogo"
-          className="mb-10"
-        />
 
         <div className="mb-14">
           <div className="flex items-start gap-3 mb-8">
@@ -343,178 +417,88 @@ export function CasosDeExito() {
             </div>
           </div>
 
-          {filteredHero.length > 0 ? (
-            <div className="flex flex-col gap-6 lg:gap-8">
-              {heroFlagship.map((c) => (
+          {standardForActiveDomain.length > 0 ? (
+            <div className="flex flex-wrap gap-6 lg:gap-8 items-stretch">
+              {standardForActiveDomain.map((c) => (
                 <Card
-                  key={c.id}
-                  className="w-full border-amber-500/35 bg-slate-800/90 overflow-hidden shadow-xl flex flex-col h-full ring-2 ring-amber-500/20"
+                  key={c.slug}
+                  className="min-w-0 flex-[1_1_100%] md:flex-[1_1_calc((100%-1.5rem)/2)] lg:flex-[1_1_calc((100%-2rem)/2)] border-slate-700 bg-slate-800/80 overflow-hidden shadow-lg flex flex-col h-full ring-1 ring-white/5"
                 >
-                  <div className="p-4 pb-0 sm:p-6 sm:pb-0">
-                    <div className="mb-4 w-full min-h-[13rem] sm:min-h-[15rem] flex items-center">
-                      <div className="w-full">
-                        <FeaturedShowcasePreview kind={c.showcasePreview} />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-5 sm:p-6 pt-4 flex flex-col flex-1">
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
                     <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <Badge
-                        variant="secondary"
-                        className={
-                          c.status === "Cerrado"
-                            ? "bg-slate-900 text-slate-300 border border-slate-600"
-                            : "bg-amber-500/15 text-amber-400 border border-amber-500/35"
-                        }
-                      >
-                        {c.status}
-                      </Badge>
-                      <Badge variant="outline" className="border-slate-600 text-slate-300">
+                      <Badge variant="outline" className={cn("border", getDomainBadgeClasses(c.domain))}>
                         {c.domain}
                       </Badge>
+                      <Badge variant="secondary" className="bg-slate-900 text-slate-300 border border-slate-600">
+                        {getCredentialKeywordLabel(c.project, c.lens)}
+                      </Badge>
+                      {c.tipologiaCliente?.trim() ? (
+                        <Badge variant="outline" className="border-slate-600 text-slate-300">
+                          {c.tipologiaCliente}
+                        </Badge>
+                      ) : null}
+                      {c.enCurso ? (
+                        <Badge className="bg-amber-500/15 text-amber-400 border border-amber-500/35 font-medium">
+                          En curso
+                        </Badge>
+                      ) : null}
                     </div>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white mb-1 leading-snug">{c.title}</h4>
-                    <p className="text-sm text-slate-400 leading-relaxed flex-1">{c.summary}</p>
-                    <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                    <h4 className="text-lg font-bold text-white mb-1 leading-snug">{c.displayTitle}</h4>
+                    {(() => {
+                      const helenaStandardChallenge =
+                        "Helena es la plataforma estratégica de BBVA Asset Management. Los compromisos globales de BBVA AM&GW —UN PRI y Net Zero Asset Managers— exigen calcular métricas ESG para todas las carteras.";
+                      const alquidStandardChallenge =
+                        "Las entidades financieras necesitan sistematizar la huella financiada y la descarbonización de cartera, superando retos como la fragmentación del dato, metodologías rígidas y resultados poco accionables. ALQUID Net Zero —desarrollado por Nfq— responde con un ecosistema integrado que conecta huella financiada, planificación y proyección de balance en un mismo marco analítico.";
+                      const crisStandardChallenge =
+                        "Featuring con BlackRock: implementación de Aladdin Foresight para gestionar el riesgo climático de transición en carteras de inversión y crédito. A través de valoraciones y parámetros ajustados al clima, permite a instituciones financieras cuantificar riesgos y oportunidades climáticas.";
+                      const mifidStandardChallenge =
+                        "Acompañamiento en la integración de requerimientos ESG de MiFID para cliente y producto, desde el levantamiento normativo y aterrizaje de políticas locales hasta la definición del cuestionario, elaboración de especificaciones funcionales, desarrollo de pantallas de simulación, maquetas y guías de usuario para gestores.";
+                      const challenge = getCredentialExcelFicha(c.project)?.challenge?.trim();
+                      const body =
+                        c.project === "Helena VDC: sostenibilidad dentro de la plataforma"
+                          ? helenaStandardChallenge
+                          : c.project === "ALQUID Net Zero"
+                            ? alquidStandardChallenge
+                            : c.project === "Sistema Integrado Riesgos Climáticos (CRIS)"
+                              ? crisStandardChallenge
+                              : c.project === "Implementación MiFID ESG"
+                                ? mifidStandardChallenge
+                          : challenge && challenge.length > 0
+                            ? challenge
+                            : c.brief;
+                      return (
+                        <p className="text-sm text-slate-400 leading-relaxed whitespace-pre-line">{body}</p>
+                      );
+                    })()}
+                    <div className="mt-4 w-full min-h-[11.5rem] sm:min-h-[12.5rem] flex items-center">
+                      <div className="w-full">
+                        <CredentialVisualPreview
+                          domain={c.domain}
+                          lens={c.lens}
+                          slug={c.slug}
+                          project={c.project}
+                        />
+                      </div>
+                    </div>
+                    <div className="mt-auto pt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                       <a
-                        href={featuredFichaHref(c.id)}
+                        href={credentialFichaHref(c.slug)}
+                        onClick={() => setPendingCatalogScrollRestore({ top: window.scrollY, slug: c.slug })}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
                       >
                         Abrir ficha interactiva
                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
                       </a>
-                      {c.relatedCredentialSlug ? (
-                        <a
-                          href={credentialFichaHref(c.relatedCredentialSlug)}
-                          className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-300 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
-                        >
-                          Ver referencia en catálogo
-                          <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden />
-                        </a>
-                      ) : null}
                     </div>
                   </div>
                 </Card>
               ))}
-              {heroRest.length > 0 ? (
-                <div className="flex flex-wrap gap-6 lg:gap-8 items-stretch">
-                  {heroRest.map((c) => (
-                    <Card
-                      key={c.id}
-                      className="min-w-0 flex-[1_1_100%] md:flex-[1_1_calc((100%-1.5rem)/2)] lg:flex-[1_1_calc((100%-2rem)/2)] border-slate-700 bg-slate-800/80 overflow-hidden shadow-lg flex flex-col h-full ring-1 ring-white/5"
-                    >
-                      <div className="p-4 pb-0 sm:p-5 sm:pb-0">
-                        <div className="mb-4 w-full min-h-[11.5rem] sm:min-h-[12.5rem] flex items-center">
-                          <div className="w-full">
-                            <FeaturedShowcasePreview kind={c.showcasePreview} />
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-5 sm:p-6 pt-4 flex flex-col flex-1">
-                        <div className="flex flex-wrap items-center gap-2 mb-3">
-                          <Badge
-                            variant="secondary"
-                            className={
-                              c.status === "Cerrado"
-                                ? "bg-slate-900 text-slate-300 border border-slate-600"
-                                : "bg-amber-500/15 text-amber-400 border border-amber-500/35"
-                            }
-                          >
-                            {c.status}
-                          </Badge>
-                          <Badge variant="outline" className="border-slate-600 text-slate-300">
-                            {c.domain}
-                          </Badge>
-                        </div>
-                        <h4 className="text-lg font-bold text-white mb-1 leading-snug">{c.title}</h4>
-                        <p className="text-sm text-slate-400 leading-relaxed flex-1">{c.summary}</p>
-                        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                          <a
-                            href={featuredFichaHref(c.id)}
-                            className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
-                          >
-                            Abrir ficha interactiva
-                            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-                          </a>
-                          {c.relatedCredentialSlug ? (
-                            <a
-                              href={credentialFichaHref(c.relatedCredentialSlug)}
-                              className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-300 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
-                            >
-                              Ver referencia en catálogo
-                              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden />
-                            </a>
-                          ) : null}
-                        </div>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
-              ) : null}
             </div>
-          ) : null}
-
-          <div
-            className={cn(
-              filteredHero.length > 0 && filteredSupporting.length > 0 && "border-t border-slate-700/80 pt-10 mt-10"
-            )}
-          >
-            {filteredSupporting.length > 0 ? (
-              <div className="flex flex-wrap gap-6 max-w-6xl mx-auto items-stretch">
-                {filteredSupporting.map((c) => (
-                  <Card
-                    key={c.id}
-                    className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_calc((100%-1.5rem)/2)] xl:flex-[1_1_calc((100%-3rem)/3)] border-slate-700 bg-slate-800/70 overflow-hidden shadow-lg flex flex-col h-full ring-1 ring-white/5"
-                  >
-                    <div className="p-4 pb-0 sm:p-5 sm:pb-0">
-                      <div className="mb-4 w-full min-h-[11.5rem] sm:min-h-[12.5rem] flex items-center">
-                        <div className="w-full">
-                          <FeaturedShowcasePreview kind={c.showcasePreview} />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-5 sm:p-6 pt-4 flex flex-col flex-1">
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <Badge
-                          variant="secondary"
-                          className={
-                            c.status === "Cerrado"
-                              ? "bg-slate-900 text-slate-300 border border-slate-600"
-                              : "bg-amber-500/15 text-amber-400 border border-amber-500/35"
-                          }
-                        >
-                          {c.status}
-                        </Badge>
-                        <Badge variant="outline" className="border-slate-600 text-slate-300">
-                          {c.domain}
-                        </Badge>
-                      </div>
-                      <h4 className="text-lg font-bold text-white mb-1 leading-snug">{c.title}</h4>
-                      <p className="text-sm text-slate-400 leading-relaxed flex-1">{c.summary}</p>
-                      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                        <a
-                          href={featuredFichaHref(c.id)}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
-                        >
-                          Abrir ficha
-                          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-                        </a>
-                        {c.relatedCredentialSlug ? (
-                          <a
-                            href={credentialFichaHref(c.relatedCredentialSlug)}
-                            className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-300 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
-                          >
-                            Ver referencia en catálogo
-                            <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden />
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            ) : null}
-          </div>
+          ) : (
+            <div className="rounded-xl border border-slate-700/80 bg-slate-900/30 p-8 text-center text-sm text-slate-500">
+              No hay proyectos marcados como vista estándar para este ámbito.
+            </div>
+          )}
         </div>
 
         <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-6 sm:p-8 shadow-lg shadow-black/15 text-slate-100">
@@ -524,29 +508,23 @@ export function CasosDeExito() {
                 <ListTree className="h-5 w-5" aria-hidden />
               </div>
               <div className="min-w-0">
-                <h3 className="text-lg font-bold text-white">Catálogo de mandatos</h3>
+                <h3 className="text-lg font-bold text-white">Catálogo de Iniciativas</h3>
                 <p className="text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed">
-                  Mandatos del extracto de credenciales Nfq, priorizados para{" "}
-                  <span className="text-slate-300">gestión de activos y plataformas</span>. Documento fuente:{" "}
-                  <span className="text-slate-300 tabular-nums">{CREDENTIALS_META.cataloguedReferences}</span> fichas
-                  inventariadas. Acote la lista con el ámbito del catálogo y la búsqueda.{" "}
+                  Selección de proyectos aplicables a la{" "}
+                  <span className="text-slate-300">gestión de activos</span>. Acote la lista con el ámbito del catálogo y la búsqueda.{" "}
                   {catalogDomain === "Todos" && !credentialQuery.trim() ? (
                     <>
                       Sin filtros de ámbito ni búsqueda:{" "}
-                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> mandatos con resumen
+                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> iniciativas con resumen
                       ejecutivo y ficha detallada.
                     </>
                   ) : (
                     <>
                       Resultado:{" "}
-                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> mandatos según ámbito y
+                      <span className="text-slate-300 tabular-nums">{filteredCredentials.length}</span> iniciativas según ámbito y
                       búsqueda.
                     </>
                   )}
-                </p>
-                <p className="text-xs text-slate-500 mt-2 max-w-3xl leading-relaxed">
-                  Cada resumen ajusta el registro al mandato (IICs, SFDR, cartera, plataformas; u otros ámbitos cuando el
-                  encargo lo exige).
                 </p>
               </div>
             </div>
@@ -566,30 +544,44 @@ export function CasosDeExito() {
           </div>
 
           <div className="relative mb-6">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 pointer-events-none" aria-hidden />
+            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+              <Search className="h-4 w-4 text-slate-500" aria-hidden />
+            </div>
             <Input
               type="search"
-              placeholder="Buscar mandato (p. ej. SFDR, EET, MiFID, PIA, exclusión, ESG, cartera…)"
+              placeholder="Buscar iniciativa (p. ej. SFDR, EET, MiFID, PIA, exclusión, ESG, cartera…)"
               value={credentialQuery}
               onChange={(e) => setCredentialQuery(e.target.value)}
               className="pl-9 bg-slate-900/80 border-slate-600 text-slate-100 placeholder:text-slate-500"
               aria-label="Buscar en el catálogo de mandatos"
             />
             <p className="mt-2 text-xs text-slate-500">
-              La búsqueda abarca título, lente y texto asociado; puede combinarse con el filtro de ámbito del catálogo.
+              La búsqueda abarca título y texto asociado; puede combinarse con el filtro de ámbito del catálogo.
             </p>
           </div>
 
           <ul className="divide-y divide-slate-800 rounded-xl border border-slate-700/90 bg-slate-900/30">
             {filteredCredentials.length > 0 ? (
               filteredCredentials.map((c) => (
-                <li key={c.slug} className="p-4 sm:p-5 hover:bg-slate-800/25 transition-colors">
+                <li
+                  key={c.slug}
+                  id={`cred-${c.slug}`}
+                  className="p-4 sm:p-5 hover:bg-slate-800/25 transition-colors scroll-mt-24"
+                >
                   <div className="min-w-0">
                     <h4 className="font-semibold text-white text-base leading-snug">{c.displayTitle}</h4>
-                    <p className="text-xs text-slate-500 mt-1">{c.lens}</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-2">
+                      <p className="text-xs text-slate-500">{getCredentialKeywordLabel(c.project, c.lens)}</p>
+                      {c.enCurso ? (
+                        <Badge className="bg-amber-500/15 text-amber-400 border border-amber-500/35 font-medium">
+                          En curso
+                        </Badge>
+                      ) : null}
+                    </div>
                     <p className="text-sm text-slate-400 mt-2 leading-relaxed">{c.brief}</p>
                     <a
                       href={credentialFichaHref(c.slug)}
+                      onClick={() => setPendingCatalogScrollRestore({ top: window.scrollY, slug: c.slug })}
                       className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-400 focus-visible:outline focus-visible:ring-2 focus-visible:ring-amber-500/50 rounded-md"
                     >
                       Abrir ficha

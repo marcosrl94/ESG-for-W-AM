@@ -14,7 +14,6 @@ export const AM_CAPABILITIES_EXCEL_ALLOWED_FULLS = [
   "Marcaje - Integración de datos ESG NMIP",
   "Marcaje - Preparación de las EETs",
   "Marcaje - Integración Informacional + Objetivos inversión sostenible",
-  "Marcaje - Proyecto sectorial de ratings ESG",
   "Reporting - Implementación MiFID ESG",
   "Reporting - Adaptación a la normativa de sostenible (Luxemburgo y Portugal)",
   "Net Zero - Motor de emisiones",

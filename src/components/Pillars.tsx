@@ -9,7 +9,7 @@ export function Pillars() {
             Nuestros servicios
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
-            Pilares, casos de uso y capacidades
+            Pilares, capacidades y casos de uso
           </h2>
           <p className="text-lg text-slate-400 leading-relaxed">
             En NFQ Advisory abordamos tres pilares complementarios —producto, divulgación e impacto— con equipos

@@ -52,7 +52,10 @@ export function buildEnrichedCatalog(
   catalog: CredentialEntry[]
 ): EnrichedCredential[] {
   const withMeta = catalog.map((c, i) => {
-    const domain = inferCredentialDomain(c.lens, c.title);
+    const domain =
+      c.bloque === "Modelo y producto" || c.bloque === "Datos y regulación" || c.bloque === "Cartera y clima"
+        ? c.bloque
+        : inferCredentialDomain(c.lens, c.title);
     const base =
       slugifySegment(`${c.lens}-${c.title}`) || `ref-${i}`;
     const displayTitle = formatCredentialListTitle(c);

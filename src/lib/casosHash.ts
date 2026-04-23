@@ -1,14 +1,19 @@
 export type CasosHash =
   | { kind: "none" }
   | { kind: "featured"; id: string }
-  | { kind: "cred"; slug: string };
+  | { kind: "cred"; slug: string; backToPillar?: string };
 
 export function parseCasosHash(): CasosHash {
   const raw = window.location.hash.replace(/^#/, "");
   if (!raw.startsWith("caso/")) return { kind: "none" };
   const path = raw.slice("caso/".length);
   if (path.startsWith("d/")) return { kind: "featured", id: decodeURIComponent(path.slice(2)) };
-  if (path.startsWith("c/")) return { kind: "cred", slug: decodeURIComponent(path.slice(2)) };
+  if (path.startsWith("c/")) {
+    const payload = decodeURIComponent(path.slice(2));
+    const [slug, meta] = payload.split("~", 2);
+    const backToPillar = meta?.startsWith("p=") ? meta.slice(2) : undefined;
+    return { kind: "cred", slug, backToPillar };
+  }
   return { kind: "none" };
 }
 
@@ -36,4 +41,12 @@ export function featuredFichaHref(id: string) {
 
 export function credentialFichaHref(slug: string) {
   return `#caso/c/${encodeURIComponent(slug)}`;
+}
+
+export function credentialFichaHrefFromPillar(slug: string, pillar: string) {
+  return `#caso/c/${encodeURIComponent(`${slug}~p=${pillar}`)}`;
+}
+
+export function pillarHref(pillar: string) {
+  return `#pilar/${encodeURIComponent(pillar)}`;
 }

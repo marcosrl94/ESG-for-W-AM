@@ -81,6 +81,7 @@ export const CASOS_PILLAR_COPY: Record<CasosDomainKey, CasosPillarCopy> = {
     useCases: [
       "Definición de objetivos de inversión sostenible en el marco del plan estratégico de la entidad, alineados con el mercado, la normativa y la estrategia del grupo.",
       "Análisis integral de la entidad para identificar la exposición real de las carteras a sectores críticos definidos en su Política de Exclusiones.",
+      "Desarrollo de la política de exclusiones y la metodología de evaluación ESG para el diseño de producto sostenible.",
     ],
     capabilities: [
       {
@@ -89,12 +90,12 @@ export const CASOS_PILLAR_COPY: Record<CasosDomainKey, CasosPillarCopy> = {
           "Definición de criterios de inversión y marcos de exclusión que establecen las bases para la generación de producto, asegurando un modelo de Gobernanza E2E capaz de soportar el crecimiento del negocio con rigor y transparencia.",
       },
       {
-        title: "Clasificación y ciclo de vida",
+        title: "Clasificación y producto",
         body:
           "Categorización de productos según los Artículos 8 y 9 de SFDR y la estructuración de comités de sostenibilidad, garantizando la coherencia normativa durante todo el ciclo de vida del vehículo de inversión.",
       },
       {
-        title: "Preferencias y asesoramiento",
+        title: "Asesoramiento y cliente",
         body:
           "Integración de los requerimientos de MiFID II ESG en el modelo de relación, desarrollando tests de idoneidad avanzados que vinculan las preferencias de los clientes con el catálogo de productos de forma automática y consistente.",
       },
@@ -106,11 +107,12 @@ export const CASOS_PILLAR_COPY: Record<CasosDomainKey, CasosPillarCopy> = {
     ],
   },
   "Datos y regulación": {
-    headline: "Datos y regulación — reporting y cumplimiento",
+    headline: "Datos y regulación",
     lead:
       "Por un lado, seguimiento y evaluación del desempeño ESG y del impacto de las inversiones, con referencias a benchmarks y reporting para inversores. Por otro, el conjunto de informes exigidos por la normativa: documentación precontractual, información periódica, interacción con el supervisor y plantillas EET. Prioridad en calidad del dato, linaje hasta la cifra publicada y coherencia entre lo declarado y lo operativo.",
     useCases: [
       "Construcción de un maestro de datos único que consolida métricas de proveedores externos y datos internos, garantizando la trazabilidad y calidad de la información para auditorías.",
+      "Desarrollo de herramientas ex-ante para la estructuración de carteras para cliente alineadas con su perfil de riesgo y sus preferencias ESG",
       "Integración en sistemas para explotar la información ESG en reporting regulatorio y en informes de gestión.",
       "Diseño de un cuadro de mandos para el seguimiento de las carteras y demás soluciones de inversión.",
     ],
@@ -121,24 +123,24 @@ export const CASOS_PILLAR_COPY: Record<CasosDomainKey, CasosPillarCopy> = {
           "Diseño de arquitecturas que centralizan los atributos ESG del producto en un repositorio unificado, conectando el registro de producto con el maestro de datos para asegurar trazabilidad y calidad.",
       },
       {
-        title: "Evaluación de Proveedores y Metodologías",
+        title: "Evaluación de proveedores",
         body:
           "Asesoramiento en la selección de proveedores de datos (p. ej. Clarity AI, Sustainalytics) y revisión de metodologías para alinear la ingesta con los estándares de la gestora, SFDR (incluida la evolución hacia SFDR 2.0) y la Taxonomía.",
       },
       {
-        title: "Simulación de Carteras (Ex-ante/Ex-post)",
+        title: "Simulación de carteras",
         body:
           "Desarrollo de herramientas de simulación que permiten validar carteras frente a las preferencias de sostenibilidad del cliente antes y después de la inversión, cruzando perfiles de idoneidad con límites de sostenibilidad de forma dinámica.",
       },
       {
-        title: "Reporting Regulatorio Automatizado",
+        title: "Reporting regulatorio",
         body:
           "Implementación de SFDR y plantillas EET, automatizando la generación de informes para supervisores y clientes, garantizando que el dato sea coherente entre el folleto y el sistema.",
       },
     ],
   },
   "Cartera y clima": {
-    headline: "Cartera y clima — métricas y stewardship",
+    headline: "Cartera y clima",
     lead:
       "Integración de riesgos climáticos (físicos y de transición) en la cartera mediante metodologías contrastadas y escenarios de estrés. Cálculo de huella de carbono y métricas de alineación (p. ej. PCAF) para que el dato alimente la decisión de inversión, no solo el reporting. Trazabilidad entre objetivos de descarbonización y cumplimiento (SFDR, PAIs), con el dato como activo para la gestora.",
     useCases: [
@@ -153,9 +155,9 @@ export const CASOS_PILLAR_COPY: Record<CasosDomainKey, CasosPillarCopy> = {
           "Definición e implementación de modelos avanzados para la medición de la intensidad de carbono y emisiones financiadas, proporcionando una visión proyectiva mediante el análisis de escenarios climáticos que permite evaluar la resiliencia de la inversión ante diferentes trayectorias de transición energética. Nuestro soporte se canaliza a través de la integración de soluciones de terceros o mediante nuestra propia solución, Alquid NetZero, diseñada específicamente para alinear las carteras con los objetivos globales de descarbonización.",
       },
       {
-        title: "Métricas PIA/PAI",
+        title: "Medición de impactos y PAIs",
         body:
-          "Seguimiento de las principales incidencias adversas (PAI) sobre posiciones reales de cartera, con métricas útiles para comité y gestión. Facilita identificar y mitigar impactos negativos en factores de sostenibilidad y cumplir obligaciones de transparencia desde el marcaje de producto hasta la recomendación al inversor institucional o retail.",
+          "Monitorización continua de impactos de sostenibilidad sobre posiciones reales de cartera, incorporando Principales Incidencias Adversas (PAI) como indicadores de gestión. Identificación de externalidades negativas y palancas de mitigación; coherencia entre marcaje, objetivos y diseño de producto. Trazabilidad y transparencia extremo a extremo: estructuración del vehículo, gobierno del dato y recomendación al inversor institucional o retail.",
       },
       {
         title: "Gestión de Riesgos Climáticos",

@@ -12,6 +12,8 @@ type MainTab = "equipo" | "servicios" | "casos" | "contacto";
 
 function initialTabFromHash(): MainTab {
   if (typeof window === "undefined") return "servicios";
+  const raw = window.location.hash.replace(/^#/, "");
+  if (raw.startsWith("pilar/")) return "servicios";
   return parseCasosHash().kind !== "none" ? "casos" : "servicios";
 }
 
@@ -19,6 +21,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<MainTab>(initialTabFromHash);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pendingPilaresScroll = useRef(false);
+  const publicBaseUrl = import.meta.env.BASE_URL ?? "/";
 
   const scrollPilaresIntoView = useCallback(() => {
     requestAnimationFrame(() => {
@@ -50,6 +53,11 @@ export default function App() {
   /** Enlaces compartidos `#caso/...`: al cambiar el hash, mostrar la pestaña correcta. */
   useEffect(() => {
     const onHashChange = () => {
+      const raw = window.location.hash.replace(/^#/, "");
+      if (raw.startsWith("pilar/")) {
+        setActiveTab("servicios");
+        return;
+      }
       if (parseCasosHash().kind !== "none") setActiveTab("casos");
     };
     window.addEventListener("hashchange", onHashChange);
@@ -74,7 +82,7 @@ export default function App() {
           >
             <div className="shrink-0 rounded-lg bg-white px-2 py-1.5 shadow-sm shadow-black/20 ring-1 ring-slate-200/90 sm:rounded-xl sm:px-2.5 sm:py-2">
               <img
-                src="/nfq-logo.png"
+                src={`${publicBaseUrl}nfq-logo.png`}
                 alt="nfq — Beyond Consulting"
                 className="h-7 w-auto max-w-[min(150px,42vw)] sm:max-w-[min(200px,35vw)] md:max-w-[min(220px,30vw)] object-contain object-left sm:h-9"
                 width={938}
@@ -167,7 +175,7 @@ export default function App() {
             <div className="flex justify-center md:justify-start px-2">
               <div className="rounded-2xl bg-white px-6 py-4 sm:px-8 sm:py-5 shadow-md shadow-black/25 ring-1 ring-slate-200/80">
                 <img
-                  src="/nfq-logo.png"
+                  src={`${publicBaseUrl}nfq-logo.png`}
                   alt="nfq — Beyond Consulting"
                   className="h-[4.25rem] w-auto max-w-[min(100%,20rem)] object-contain object-center sm:h-[5rem]"
                   width={938}
@@ -179,7 +187,7 @@ export default function App() {
 
             <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start sm:gap-6 md:justify-self-end max-w-xl mx-auto md:max-w-none w-full md:pr-2">
               <img
-                src="/martin-sanz.png"
+                src={`${publicBaseUrl}martin-sanz.png`}
                 alt="Retrato de Martín Sanz, socio"
                 className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-xl object-cover object-top shadow-lg ring-1 ring-slate-700"
                 width={256}
